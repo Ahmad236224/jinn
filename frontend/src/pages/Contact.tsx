@@ -4,6 +4,7 @@ import { ArrowIcon, ChatIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon } from "..
 import { CONTACT, TOPICS } from "../lib/contact";
 import { ACCOUNT_URL, sendContact, type ContactMessage } from "../lib/wp";
 import { FAQ } from "./Home";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const EMPTY: ContactMessage = { name: "", email: "", phone: "", order: "", topic: TOPICS[0], message: "", website: "" };
 type Field = keyof ContactMessage;
@@ -19,6 +20,7 @@ function validate(f: ContactMessage): Errors {
 }
 
 export default function Contact() {
+  usePageMeta("/contact");
   const [f, setF] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "preview" | "error">("idle");
@@ -126,7 +128,8 @@ export default function Contact() {
             <div className="contact-help">
               <p className="label muted">Quick help</p>
               <div className="chips">
-                <Link className="chip" to="/about#care">Delivery &amp; returns</Link>
+                <Link className="chip" to="/delivery">Delivery</Link>
+                <Link className="chip" to="/returns">Returns</Link>
                 <Link className="chip" to="/about#care">Size guide</Link>
                 <a className="chip" href="#faq">FAQs</a>
                 {ACCOUNT_URL && <a className="chip" href={`${ACCOUNT_URL}orders/`}>Track an order</a>}

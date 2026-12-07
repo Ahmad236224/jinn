@@ -4,6 +4,8 @@ import { img } from "../lib/catalog";
 import { money } from "../lib/store";
 import { DELIVERY } from "../lib/wp";
 import { TrustStrip } from "./Home";
+import { usePageMeta } from "../lib/usePageMeta";
+import { NOT_FOUND } from "../lib/seo";
 
 const LOOKS = [
   ["hoodie-signature-lifestyle.jpg", "Signature Hoodie — Obsidian", "/shop?c=hoodies"],
@@ -15,6 +17,7 @@ const LOOKS = [
 ];
 
 export function Lookbook() {
+  usePageMeta("/lookbook");
   return (
     <div className="wrap" style={{ paddingBottom: "var(--section)" }}>
       <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link> / <span>Lookbook</span></nav>
@@ -37,6 +40,7 @@ export function Lookbook() {
 }
 
 export function About() {
+  usePageMeta("/about");
   return (
     <>
       <div className="wrap">
@@ -97,6 +101,7 @@ export function About() {
 }
 
 export function NotFound() {
+  usePageMeta(NOT_FOUND);
   return (
     <section className="wrap section center">
       <p className="label muted">404</p>

@@ -2319,3 +2319,164 @@ select.input {
     grid-column: 1 / -1;
   }
 }
+
+/* ── Policy pages (delivery, returns, privacy, terms) ── */
+.policy-date {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.policy {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: start;
+  padding-bottom: var(--section);
+}
+.policy-nav {
+  position: sticky;
+  top: calc(var(--header) + 24px);
+  display: grid;
+  border-left: 1px solid var(--line);
+}
+.policy-nav a {
+  margin-left: -1px;
+  padding: 10px 16px;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+.policy-nav a:hover {
+  color: var(--fg);
+}
+.policy-nav a.active {
+  color: var(--fg);
+  border-left-color: var(--fg);
+}
+.prose {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.prose section + section {
+  margin-top: 36px;
+}
+.prose h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(22px, 1.9vw, 27px);
+  line-height: 1.2;
+}
+.prose p {
+  margin: 0;
+}
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.prose li + li {
+  margin-top: 6px;
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.policy-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding: 24px;
+  background: var(--plate);
+}
+.policy-help p {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.footer-legal a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 860px) {
+  .policy {
+    grid-template-columns: 1fr;
+  }
+  /* Policy links become a swipeable row of chips */
+  .policy-nav {
+    position: static;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-left: 0;
+    margin-inline: calc(var(--margin) * -1);
+    padding-inline: var(--margin);
+  }
+  .policy-nav a {
+    flex: none;
+    margin: 0;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .policy-nav a.active {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
+  }
+}
+
+/* ── WhatsApp chat button ─────────────────────────── */
+.wa-fab {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s var(--ease), bottom 0.35s var(--ease);
+}
+.wa-fab:hover {
+  transform: translateY(-2px);
+}
+.wa-fab:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+@media (max-width: 860px) {
+  .wa-fab {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 50px;
+    height: 50px;
+  }
+  /* Sit above the "Add to bag" bar on product pages */
+  body.has-sticky-buy .wa-fab {
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 76px);
+  }
+}
+@media print {
+  .wa-fab {
+    display: none;
+  }
+}

@@ -94,6 +94,8 @@ Import the repo in Vercel with Root Directory `frontend` and preset Vite (Vercel
 
 - Replace the concept photos with real product photography (guide p.29).
 - Confirm prices, delivery fee, free-delivery threshold and the 14-day returns policy. These are placeholders.
-- Replace the placeholder contact details (email, phone/WhatsApp, city, hours) in `frontend/src/lib/contact.ts`. They show on the Contact page, in the footer and in the mobile menu.
+- Replace the placeholder contact details (email, phone/WhatsApp, city, hours) in `frontend/src/lib/contact.ts`. They show on the Contact page, in the footer, in the mobile menu and on the WhatsApp chat button.
+- Read the Delivery, Returns, Privacy and Terms pages in `frontend/src/pages/Policies.tsx`. They are starting templates: confirm the refund methods, who pays return delivery and the "last updated" date, ideally with a lawyer.
 - Set up real email sending (an SMTP plugin) so order emails reach customers.
 - Build the shop with `npm run build` (output in `frontend/dist`). Set `VITE_WP_URL` to the live WordPress URL and set the storefront URL under Settings → JINN.
+- When the shop moves to its own domain, set `VITE_SITE_URL` (for example `https://jinn.pk`) in Vercel so the share previews on WhatsApp, Instagram and Facebook link to it. Until then they use the Vercel address.

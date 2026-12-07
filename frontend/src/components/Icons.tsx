@@ -68,3 +68,13 @@ export const ClockIcon = (p: SVGProps<SVGSVGElement>) => (
 export const PinIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>
 );
+export const WhatsAppIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <path d="M3.5 20.5l1.2-4.3A8.6 8.6 0 1 1 8 19.4Z" />
+    <path
+      d="M9.1 8.2c.3-.6.9-.6 1.1-.1l.6 1.4c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.4.6c.5.2.5.8-.1 1.1-1.6.9-3.6.3-5.3-1.4S8.2 9.8 9.1 8.2Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  </svg>
+);

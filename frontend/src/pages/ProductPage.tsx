@@ -5,6 +5,8 @@ import { CashIcon, ReturnIcon, RulerIcon, TruckIcon } from "../components/Icons"
 import { money, useBag, useCatalog } from "../lib/store";
 import { checkoutUrl, DELIVERY } from "../lib/wp";
 import { NotFound } from "./Editorial";
+import { usePageMeta } from "../lib/usePageMeta";
+import { productMeta } from "../lib/seo";
 
 const SIZE_GUIDE = [
   ["S", "104", "70", "56"],
@@ -27,6 +29,7 @@ export default function ProductPage() {
   const sizesRef = useRef<HTMLDivElement>(null);
   const swipeX = useRef<number | null>(null);
   const [stickyBuy, setStickyBuy] = useState(false);
+  usePageMeta(p ? productMeta(p) : null);
 
   useEffect(() => {
     setSize("");
@@ -184,7 +187,9 @@ export default function ProductPage() {
               <div className="acc-body">
                 Delivered nationwide in 3–5 working days. Standard delivery is {money(DELIVERY.fee, p.currency.symbol)}, free on orders over {money(DELIVERY.freeOver, p.currency.symbol)}.
                 Unworn pieces with tags attached can be returned or exchanged within 14 days.
-                {p.edition === "black" && " Black Edition pieces ship in the rigid presentation box."}
+                {p.edition === "black" && " Black Edition pieces ship in the rigid presentation box."}{" "}
+                Read our <Link to="/delivery" style={{ textDecoration: "underline" }}>delivery</Link> and{" "}
+                <Link to="/returns" style={{ textDecoration: "underline" }}>returns</Link> policies.
               </div>
             </details>
           </div>

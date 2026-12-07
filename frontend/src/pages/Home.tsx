@@ -7,6 +7,7 @@ import { img } from "../lib/catalog";
 import { money, useCatalog } from "../lib/store";
 import { DELIVERY } from "../lib/wp";
 import type { Product } from "../lib/types";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export function TrustStrip() {
   const items = [
@@ -167,6 +168,7 @@ const FAQS = [
 ];
 
 export default function Home() {
+  usePageMeta("/");
   return (
     <>
       <HeroSlider />

@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ProductCard } from "../components/Chrome";
 import { useCatalog } from "../lib/store";
+import { usePageMeta } from "../lib/usePageMeta";
+import { PAGES } from "../lib/seo";
 
 const CATS = [
   ["", "All"],
@@ -17,6 +19,7 @@ export default function Shop() {
   const e = params.get("e") ?? "";
   const sort = params.get("sort") ?? "";
   const { products, loading } = useCatalog();
+  usePageMeta(e === "black" ? PAGES["/black-edition"] : TITLES[c] ? { ...PAGES["/shop"], title: TITLES[c] } : "/shop");
 
   const set = (k: string, v: string) => {
     const n = new URLSearchParams(params);

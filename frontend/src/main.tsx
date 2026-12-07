@@ -8,13 +8,14 @@ import "@fontsource/lato/400.css";
 import "@fontsource/lato/700.css";
 import "./styles/global.css";
 import { StoreProvider } from "./lib/store";
-import { AnnouncementBar, BagDrawer, Footer, Header } from "./components/Chrome";
+import { AnnouncementBar, BagDrawer, Footer, Header, WhatsAppButton } from "./components/Chrome";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import ProductPage from "./pages/ProductPage";
 import BlackEdition from "./pages/BlackEdition";
 import { About, Lookbook, NotFound } from "./pages/Editorial";
 import Contact from "./pages/Contact";
+import PolicyPage from "./pages/Policies";
 
 /** Black Edition gets its own black-dominant theme (guideline p.18); everything else is White/Obsidian. */
 function Theme() {
@@ -47,10 +48,14 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/lookbook" element={<Lookbook />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            {["delivery", "returns", "privacy", "terms"].map((s) => (
+              <Route key={s} path={`/${s}`} element={<PolicyPage slug={s} />} />
+            ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
+        <WhatsAppButton />
         <BagDrawer />
       </StoreProvider>
     </BrowserRouter>

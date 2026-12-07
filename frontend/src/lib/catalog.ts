@@ -6,7 +6,8 @@ import type { Product } from "./types";
  * Photos are the concept mockups from the brand guidelines — replace with approved
  * product photography before launch (guideline p.29).
  */
-export const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
+// `?.` keeps this file usable at build time too (vite.config.ts reads the catalogue for share previews).
+export const img = (file: string) => `${import.meta.env?.BASE_URL ?? "/"}images/${file}`;
 
 const PKR = { code: "PKR", symbol: "Rs." };
 const SIZES = ["S", "M", "L", "XL", "XXL"];

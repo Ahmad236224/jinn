@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo";
-import { ArrowIcon, BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
+import { ArrowIcon, BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon, WhatsAppIcon } from "./Icons";
 import { money, useBag, useCatalog } from "../lib/store";
 import { ACCOUNT_URL, checkoutUrl, DELIVERY, subscribe } from "../lib/wp";
 import { CONTACT } from "../lib/contact";
@@ -252,8 +252,8 @@ export function Footer() {
             <h4 className="label">Help</h4>
             <ul>
               <li><Link to="/contact">Contact us</Link></li>
-              <li><Link to="/about#care">Delivery</Link></li>
-              <li><Link to="/about#care">Returns &amp; exchanges</Link></li>
+              <li><Link to="/delivery">Delivery</Link></li>
+              <li><Link to="/returns">Returns &amp; exchanges</Link></li>
               <li><Link to="/about#care">Size guide</Link></li>
               {ACCOUNT_URL && <li><a href={`${ACCOUNT_URL}orders/`}>Track my order</a></li>}
             </ul>
@@ -269,6 +269,10 @@ export function Footer() {
         </div>
         <div className="footer-base">
           <span>© {new Date().getFullYear()} JINN. All rights reserved.</span>
+          <span className="footer-legal">
+            <Link to="/privacy">Privacy policy</Link>
+            <Link to="/terms">Terms &amp; conditions</Link>
+          </span>
           <span className="pay" aria-label="Payment options">
             <span>Cash on delivery</span>
           </span>
@@ -326,6 +330,29 @@ export function ProductGrid({ filter, cols, limit }: { filter: (p: Product) => b
         <ProductCard key={p.id} p={p} index={i} />
       ))}
     </div>
+  );
+}
+
+/** Floating "chat on WhatsApp" button — on product pages the message names the piece. */
+export function WhatsAppButton() {
+  const { pathname } = useLocation();
+  const { products } = useCatalog();
+  const slug = pathname.startsWith("/product/") ? decodeURIComponent(pathname.slice(9)) : "";
+  const p = slug ? products.find((x) => x.slug === slug) : undefined;
+  const text = p
+    ? `Hi JINN, I have a question about the ${p.name}${p.colour ? ` (${p.colour})` : ""}.`
+    : "Hi JINN, I have a question.";
+  return (
+    <a
+      className="wa-fab"
+      href={`https://wa.me/${CONTACT.phoneDigits}?text=${encodeURIComponent(text)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
+      title="Chat with us on WhatsApp"
+    >
+      <WhatsAppIcon width={26} height={26} />
+    </a>
   );
 }
 

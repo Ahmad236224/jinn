@@ -3,12 +3,14 @@ import Logo from "../components/Logo";
 import { ProductGrid, Reveal } from "../components/Chrome";
 import { ArrowIcon, BoxIcon, CashIcon, StarIcon } from "../components/Icons";
 import { img } from "../lib/catalog";
+import { usePageMeta } from "../lib/usePageMeta";
 
 /**
  * Black Edition — the premium capsule page.
  * 80% black surfaces, 15% white logo + information, 5% silver (seals, icons, hairlines). p.18 / p.28
  */
 export default function BlackEdition() {
+  usePageMeta("/black-edition");
   return (
     <>
       <section className="be-hero">
