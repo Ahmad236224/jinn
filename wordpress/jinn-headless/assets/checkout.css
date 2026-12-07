@@ -1,0 +1,66 @@
+/* JINN brand skin for WooCommerce cart / checkout / account (works on top of any theme). */
+:root {
+  --jinn-white: #fafaf8;
+  --jinn-obsidian: #0a0a0a;
+  --jinn-silver: #bec2c8;
+  --jinn-grey: #717375;
+}
+body.woocommerce-cart,
+body.woocommerce-checkout,
+body.woocommerce-account {
+  background: var(--jinn-white);
+  color: var(--jinn-obsidian);
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+}
+.woocommerce-cart h1,
+.woocommerce-checkout h1,
+.woocommerce-account h1,
+.woocommerce h2,
+.woocommerce h3,
+.wc-block-components-title {
+  font-family: "EB Garamond", Garamond, serif !important;
+  font-weight: 700 !important;
+  color: var(--jinn-obsidian);
+}
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce #place_order,
+.wc-block-components-button:not(.is-link),
+.wc-block-components-checkout-place-order-button {
+  background: var(--jinn-obsidian) !important;
+  color: var(--jinn-white) !important;
+  border: 1px solid var(--jinn-obsidian) !important;
+  border-radius: 0 !important;
+  font-family: "Lato", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  min-height: 52px;
+  padding: 0 28px !important;
+}
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.wc-block-components-button:not(.is-link):hover {
+  background: transparent !important;
+  color: var(--jinn-obsidian) !important;
+}
+.woocommerce input.input-text,
+.woocommerce select,
+.woocommerce textarea,
+.wc-block-components-text-input input,
+.wc-block-components-combobox input {
+  border-radius: 0 !important;
+  border-color: rgba(10, 10, 10, 0.2) !important;
+}
+.woocommerce-message,
+.woocommerce-info {
+  border-top-color: var(--jinn-obsidian) !important;
+}
+.woocommerce-message::before,
+.woocommerce-info::before {
+  color: var(--jinn-obsidian) !important;
+}
+.jinn-back {
+  margin-top: 40px;
+}

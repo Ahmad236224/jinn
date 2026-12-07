@@ -1,0 +1,96 @@
+/*
+Theme Name: JINN
+Description: Checkout, cart and account pages for the headless JINN storefront. Brand Guidelines V3.
+Version: 1.1.0
+Requires PHP: 7.4
+Text Domain: jinn
+*/
+
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-display: swap; src: url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 700; font-display: swap; src: url(fonts/eb-garamond-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Grenze Gotisch"; font-weight: 600; font-display: swap; src: url(fonts/grenze-gotisch-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 400; font-display: swap; src: url(fonts/lato-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; font-display: swap; src: url(fonts/lato-latin-700-normal.woff2) format("woff2"); }
+
+:root {
+  --white: #fafaf8;
+  --obsidian: #0a0a0a;
+  --silver: #bec2c8;
+  --grey: #6b6d70;
+  --line: rgba(10, 10, 10, 0.12);
+  --stone: #f1f0ed;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--obsidian);
+  font: 16px/1.55 "Lato", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { max-width: 100%; height: auto; }
+
+/* Header */
+.jh { border-bottom: 1px solid var(--line); background: var(--white); }
+.jh-in {
+  max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 88px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+}
+.jh-back, .jh-note {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--grey);
+}
+.jh-back:hover { color: var(--obsidian); }
+.jh-logo { display: block; padding: 13px; color: var(--obsidian); }
+.jh-logo svg { display: block; width: 160px; height: auto; }
+.jh-note { justify-self: end; display: inline-flex; gap: 8px; align-items: center; }
+.jh-note svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+@media (max-width: 640px) {
+  .jh-back span { display: none; }
+  .jh-note { font-size: 10px; letter-spacing: 0.1em; }
+}
+
+/* Content */
+.jm { min-height: calc(100vh - 160px); }
+.jc { max-width: 1180px; margin: 0 auto; padding: 48px 24px 96px; }
+.jt { font-family: "Grenze Gotisch", "EB Garamond", Garamond, serif; font-weight: 600; font-size: clamp(32px, 3.4vw, 42px); line-height: 1.1; margin: 0 0 32px; }
+h2, h3 { font-family: "Grenze Gotisch", "EB Garamond", Garamond, serif; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 24px; }
+
+/* WooCommerce (classic templates) */
+.woocommerce form .form-row label { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.woocommerce form .form-row .input-text,
+.woocommerce form .form-row select,
+.woocommerce .select2-container .select2-selection--single {
+  border: 1px solid rgba(10, 10, 10, 0.2); border-radius: 0; padding: 12px 14px; min-height: 48px; background: #fff; font: inherit;
+}
+.woocommerce .select2-container .select2-selection--single .select2-selection__rendered { line-height: 22px; padding: 0; }
+.woocommerce .select2-container .select2-selection--single .select2-selection__arrow { height: 46px; }
+.woocommerce form .form-row .input-text:focus { outline: 1px solid var(--obsidian); border-color: var(--obsidian); }
+.woocommerce table.shop_table { border-radius: 0; border-color: var(--line); background: #fff; }
+.woocommerce table.shop_table th, .woocommerce table.shop_table td { border-color: var(--line); padding: 14px 16px; }
+.woocommerce-checkout #order_review_heading { margin-top: 0; }
+.woocommerce-checkout-review-order-table .order-total .amount { font-size: 20px; }
+.woocommerce #payment { background: var(--stone) !important; border-radius: 0 !important; }
+.woocommerce #payment div.payment_box { background: #fff !important; border-radius: 0; }
+.woocommerce #payment div.payment_box::before { display: none; }
+.woocommerce a.button, .woocommerce button.button, .woocommerce #respond input#submit, .woocommerce input.button, .woocommerce #place_order {
+  background: var(--obsidian) !important; color: var(--white) !important; border: 1px solid var(--obsidian) !important; border-radius: 0 !important;
+  font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; padding: 18px 28px !important;
+}
+.woocommerce a.button:hover, .woocommerce button.button:hover, .woocommerce #place_order:hover { background: #222 !important; }
+.woocommerce #place_order { width: 100%; font-size: 13px; }
+.woocommerce-message, .woocommerce-info, .woocommerce-error { border-top-color: var(--obsidian) !important; background: #fff; }
+.woocommerce-message::before, .woocommerce-info::before { color: var(--obsidian) !important; }
+.woocommerce ul.order_details { background: #fff; padding: 24px; border: 1px solid var(--line); }
+.woocommerce-order-received .jt { margin-bottom: 8px; }
+.wc-item-meta { font-size: 13px; color: var(--grey); }
+.woocommerce-MyAccount-navigation ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.woocommerce-MyAccount-navigation li a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.woocommerce-MyAccount-navigation li.is-active a { color: var(--obsidian); }
+
+/* Footer */
+.jf { border-top: 1px solid var(--line); }
+.jf-in { max-width: 1180px; margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--grey); }
+.jf a { text-decoration: none; }
+.jf a:hover { color: var(--obsidian); }
