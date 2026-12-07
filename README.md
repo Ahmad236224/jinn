@@ -84,7 +84,7 @@ The shop picks up the product on its next load.
 
 ## Deploying the shop on Vercel
 
-`vercel.json` in the repo root builds `frontend/` and serves `frontend/dist`. It also sends every page address to the React app, so refreshing a page such as `/shop` works. Import the repo in Vercel and keep the Root Directory as the repo root.
+Import the repo in Vercel with Root Directory `frontend` and preset Vite (Vercel picks both by itself). `frontend/vercel.json` sends every page address to the React app, so refreshing a page such as `/shop` works.
 
 - Without `VITE_WP_URL`, the shop runs on the built-in catalogue in `frontend/src/lib/catalog.ts`, and checkout is switched off.
 - To turn on real products and checkout, host WordPress + WooCommerce online with the `wordpress/` plugin and theme. Then add `VITE_WP_URL=https://your-wordpress-site` under Vercel → Settings → Environment Variables and redeploy.
