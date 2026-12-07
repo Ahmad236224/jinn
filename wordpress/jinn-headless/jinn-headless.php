@@ -62,7 +62,7 @@ add_action('rest_api_init', function () {
     remove_filter('rest_pre_serve_request', 'rest_send_cors_headers');
     add_filter('rest_pre_serve_request', function ($value) {
         $origin  = get_http_origin();
-        $allowed = array_filter(array_map('trim', explode(',', jinn_frontend_url() . ',' . get_option('jinn_extra_origins', ''))));
+        $allowed = array_filter(array_map(fn($o) => untrailingslashit(trim($o)), explode(',', jinn_frontend_url() . ',' . get_option('jinn_extra_origins', ''))));
         if ($origin && in_array(untrailingslashit($origin), $allowed, true)) {
             header('Access-Control-Allow-Origin: ' . esc_url_raw($origin));
             header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
@@ -162,6 +162,8 @@ add_action('template_redirect', function () {
         $data = $size !== '' ? ['jinn_size' => substr($size, 0, 10)] : [];
         WC()->cart->add_to_cart($id, $qty, 0, [], $data);
     }
+    // Hosting page caches must never store this per-visitor redirect.
+    nocache_headers();
     wp_safe_redirect(wc_get_checkout_url());
     exit;
 });
@@ -254,11 +256,31 @@ add_action('admin_post_jinn_seed', function () {
     exit;
 });
 
+add_action('admin_post_jinn_setup', function () {
+    if (!current_user_can('manage_options')) {
+        wp_die('Not allowed.');
+    }
+    check_admin_referer('jinn_setup');
+    set_time_limit(300);
+    require_once JINN_DIR . 'includes/setup.php';
+    $res = jinn_setup_store();
+    if (is_wp_error($res)) {
+        wp_die(esc_html($res->get_error_message()));
+    }
+    require_once JINN_DIR . 'includes/seed.php';
+    $count = jinn_seed_products();
+    wp_safe_redirect(add_query_arg(['page' => 'jinn', 'setup' => 1, 'seeded' => $count], admin_url('options-general.php')));
+    exit;
+});
+
 function jinn_admin_page() {
     $subs = get_option('jinn_subscribers', []);
     ?>
     <div class="wrap">
         <h1>JINN Storefront</h1>
+        <?php if (isset($_GET['setup'])) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+            <div class="notice notice-success"><p>Store set up: Rs. prices, cash on delivery, Pakistan delivery (Rs. 250, free over Rs. 10,000), checkout pages and the JINN theme.</p></div>
+        <?php endif; ?>
         <?php if (isset($_GET['seeded'])) : // phpcs:ignore WordPress.Security.NonceVerification ?>
             <div class="notice notice-success"><p><?php echo esc_html(absint($_GET['seeded'])); ?> products created or updated.</p></div>
         <?php endif; ?>
@@ -281,6 +303,15 @@ function jinn_admin_page() {
                 </tr>
             </table>
             <?php submit_button(); ?>
+        </form>
+
+        <hr>
+        <h2>Set up store</h2>
+        <p>For a new site: sets Pakistani rupees, cash on delivery, the Pakistan delivery zone (Rs. 250, free over Rs. 10,000), guest checkout, the cart and checkout pages and the JINN theme, then adds the JINN products. Save the storefront URL above first.</p>
+        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <input type="hidden" name="action" value="jinn_setup">
+            <?php wp_nonce_field('jinn_setup'); ?>
+            <?php submit_button('Set up store', 'primary'); ?>
         </form>
 
         <hr>
