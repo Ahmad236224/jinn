@@ -118,7 +118,7 @@ function ShopTheLook() {
               >
                 +
               </button>
-              <Link to={`/product/${tee.slug}`} className={`hot-card ${open ? "on" : ""}`} style={{ left: "calc(50% + 28px)", top: "calc(56% - 40px)" }} onMouseLeave={() => setOpen(false)}>
+              <Link to={`/product/${tee.slug}`} className={`hot-card ${open ? "on" : ""}`} onMouseLeave={() => setOpen(false)}>
                 <img src={tee.images[0]?.src} alt="" />
                 <span>
                   <span className="card-name" style={{ display: "block" }}>{tee.name}</span>
@@ -269,26 +269,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="wrap" style={{ paddingBottom: "var(--section)" }}>
-        <div className="faq">
-          <div>
-            <p className="label muted">Help</p>
-            <h2 className="h2" style={{ marginTop: 10 }}>Questions, answered.</h2>
-            <p className="body" style={{ marginTop: 12 }}>Delivery, payment, sizing and returns — everything you need before you order.</p>
-          </div>
-          <div>
-            {FAQS.map(([q, a], i) => (
-              <details className="acc" key={q} open={i === 0}>
-                <summary>{q}</summary>
-                <div className="acc-body">{a}</div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <FAQ />
       <Newsletter />
     </>
+  );
+}
+
+/** Delivery / payment / sizing questions — on the home page and the contact page. */
+export function FAQ({ contactLink = true }: { contactLink?: boolean }) {
+  return (
+    <section className="wrap" id="faq" style={{ paddingBottom: "var(--section)" }}>
+      <div className="faq">
+        <div>
+          <p className="label muted">Help</p>
+          <h2 className="h2" style={{ marginTop: 10 }}>Questions, answered.</h2>
+          <p className="body" style={{ marginTop: 12 }}>Delivery, payment, sizing and returns — everything you need before you order.</p>
+          {contactLink && (
+            <Link to="/contact" className="text-link" style={{ marginTop: 20 }}>Still need help? Contact us <ArrowIcon /></Link>
+          )}
+        </div>
+        <div>
+          {FAQS.map(([q, a], i) => (
+            <details className="acc" key={q} open={i === 0}>
+              <summary>{q}</summary>
+              <div className="acc-body">{a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

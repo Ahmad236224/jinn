@@ -234,6 +234,62 @@ add_action('rest_api_init', function () {
 });
 
 /* ─────────────────────────────────────────────────────────────
+ * Contact form: POST /wp-json/jinn/v1/contact
+ * { name, email, phone, order, topic, message, website }
+ * Saved under Settings → JINN → Messages and emailed to the site admin.
+ * ───────────────────────────────────────────────────────────── */
+add_action('rest_api_init', function () {
+    register_rest_route('jinn/v1', '/contact', [
+        'methods'             => 'POST',
+        'permission_callback' => '__return_true',
+        'callback'            => function (WP_REST_Request $req) {
+            // Spam trap: people never see the "website" field.
+            if (trim((string) $req->get_param('website')) !== '') {
+                return ['ok' => true];
+            }
+            $ip_key = 'jinn_contact_' . md5((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+            $sent   = (int) get_transient($ip_key);
+            if ($sent >= 5) {
+                return new WP_Error('jinn_slow_down', 'Too many messages. Please try again in a few minutes.', ['status' => 429]);
+            }
+
+            $msg = [
+                'date'    => current_time('mysql'),
+                'name'    => mb_substr(sanitize_text_field((string) $req->get_param('name')), 0, 100),
+                'email'   => sanitize_email((string) $req->get_param('email')),
+                'phone'   => mb_substr(sanitize_text_field((string) $req->get_param('phone')), 0, 30),
+                'order'   => mb_substr(sanitize_text_field((string) $req->get_param('order')), 0, 30),
+                'topic'   => mb_substr(sanitize_text_field((string) $req->get_param('topic')), 0, 60),
+                'message' => mb_substr(sanitize_textarea_field((string) $req->get_param('message')), 0, 3000),
+            ];
+            if (mb_strlen($msg['name']) < 2) {
+                return new WP_Error('jinn_bad_name', 'Please enter your name.', ['status' => 400]);
+            }
+            if (!is_email($msg['email'])) {
+                return new WP_Error('jinn_bad_email', 'Please enter a valid email address.', ['status' => 400]);
+            }
+            if (mb_strlen($msg['message']) < 10) {
+                return new WP_Error('jinn_bad_message', 'Please tell us a little more.', ['status' => 400]);
+            }
+
+            $list   = get_option('jinn_messages', []);
+            $list[] = $msg;
+            update_option('jinn_messages', array_slice($list, -500), false);
+            set_transient($ip_key, $sent + 1, 10 * MINUTE_IN_SECONDS);
+
+            $body = "Name: {$msg['name']}\nEmail: {$msg['email']}\nPhone: {$msg['phone']}\nOrder: {$msg['order']}\nTopic: {$msg['topic']}\n\n{$msg['message']}\n";
+            wp_mail(
+                get_option('admin_email'),
+                sprintf('[JINN] %s — %s', $msg['topic'] ?: 'Message', $msg['name']),
+                $body,
+                ['Reply-To: ' . str_replace(["\r", "\n", '<', '>'], '', $msg['name']) . ' <' . $msg['email'] . '>']
+            );
+            return ['ok' => true];
+        },
+    ]);
+});
+
+/* ─────────────────────────────────────────────────────────────
  * Admin: Settings → JINN
  * ───────────────────────────────────────────────────────────── */
 add_action('admin_menu', function () {
@@ -275,6 +331,7 @@ add_action('admin_post_jinn_setup', function () {
 
 function jinn_admin_page() {
     $subs = get_option('jinn_subscribers', []);
+    $msgs = array_reverse(get_option('jinn_messages', []));
     ?>
     <div class="wrap">
         <h1>JINN Storefront</h1>
@@ -322,6 +379,29 @@ function jinn_admin_page() {
             <?php wp_nonce_field('jinn_seed'); ?>
             <?php submit_button('Seed JINN products', 'secondary'); ?>
         </form>
+
+        <hr>
+        <h2>Messages (<?php echo count($msgs); ?>)</h2>
+        <p>From the storefront's Contact page, newest first. Each one is also emailed to <?php echo esc_html(get_option('admin_email')); ?>.</p>
+        <?php if ($msgs) : ?>
+            <table class="widefat striped">
+                <thead><tr><th>Date</th><th>From</th><th>Topic / order</th><th>Message</th></tr></thead>
+                <tbody>
+                <?php foreach ($msgs as $m) : ?>
+                    <tr>
+                        <td><?php echo esc_html($m['date']); ?></td>
+                        <td><strong><?php echo esc_html($m['name']); ?></strong><br>
+                            <a href="mailto:<?php echo esc_attr($m['email']); ?>"><?php echo esc_html($m['email']); ?></a>
+                            <?php if ($m['phone']) : ?><br><?php echo esc_html($m['phone']); ?><?php endif; ?></td>
+                        <td><?php echo esc_html($m['topic']); ?><?php if ($m['order']) : ?><br>Order <?php echo esc_html($m['order']); ?><?php endif; ?></td>
+                        <td><?php echo nl2br(esc_html($m['message'])); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php else : ?>
+            <p>No messages yet.</p>
+        <?php endif; ?>
 
         <hr>
         <h2>Newsletter (<?php echo count($subs); ?>)</h2>

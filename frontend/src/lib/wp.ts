@@ -85,6 +85,23 @@ export function checkoutUrl(lines: Pick<CartLine, "productId" | "qty" | "size">[
   return `${WP_URL}/?jinn_cart=${items}`;
 }
 
+export type ContactMessage = { name: string; email: string; phone: string; order: string; topic: string; message: string; website: string };
+
+/** "sent" when WordPress saved it; "preview" when no WordPress is connected (test site). */
+export async function sendContact(msg: ContactMessage): Promise<"sent" | "preview"> {
+  if (!WP_URL) return "preview";
+  const res = await fetch(`${WP_URL}/wp-json/jinn/v1/contact`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(msg),
+  });
+  if (!res.ok) {
+    const err = (await res.json().catch(() => null)) as { message?: string } | null;
+    throw new Error(err?.message || "Your message couldn't be sent. Please try again.");
+  }
+  return "sent";
+}
+
 export async function subscribe(email: string) {
   if (!WP_URL) return true;
   const res = await fetch(`${WP_URL}/wp-json/jinn/v1/subscribe`, {

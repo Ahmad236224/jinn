@@ -63,6 +63,7 @@ The account icon on the Vercel shop now opens `https://YOUR-WORDPRESS/my-account
 ## After going live
 
 - **Order emails:** install **WP Mail SMTP** and connect a mailbox. Many hosts don't deliver WordPress emails reliably otherwise.
+- **Contact form:** messages from the shop's Contact page appear under **Settings → JINN → Messages**. Each one is also emailed to the address in **Settings → General → Administration Email Address**.
 - **Prices and stock:** edit them in **Products**. Changes show on the Vercel shop without a redeploy.
 - **Caching plugins** such as LiteSpeed Cache: keep cart, checkout, my-account and `/wp-json/` out of the cache. Most do this for WooCommerce by default.
 - **Your own domain on Vercel:** if you add one, also add it under **Settings → JINN → Extra allowed origins**, for example `https://jinn.pk, https://www.jinn.pk`.

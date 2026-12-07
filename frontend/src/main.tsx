@@ -14,6 +14,7 @@ import Shop from "./pages/Shop";
 import ProductPage from "./pages/ProductPage";
 import BlackEdition from "./pages/BlackEdition";
 import { About, Lookbook, NotFound } from "./pages/Editorial";
+import Contact from "./pages/Contact";
 
 /** Black Edition gets its own black-dominant theme (guideline p.18); everything else is White/Obsidian. */
 function Theme() {
@@ -45,6 +46,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/black-edition" element={<BlackEdition />} />
             <Route path="/lookbook" element={<Lookbook />} />
             <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

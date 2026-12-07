@@ -4,6 +4,7 @@ import Logo from "./Logo";
 import { ArrowIcon, BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
 import { money, useBag, useCatalog } from "../lib/store";
 import { ACCOUNT_URL, checkoutUrl, DELIVERY, subscribe } from "../lib/wp";
+import { CONTACT } from "../lib/contact";
 import type { Product } from "../lib/types";
 
 /** Gentle fade-up once content scrolls into view. */
@@ -30,6 +31,7 @@ const NAV = [
   { to: "/shop?c=hoodies", label: "Hoodies" },
   { to: "/black-edition", label: "Black Edition" },
 ];
+const CONTACT_LINK = { to: "/contact", label: "Contact" };
 
 export function AnnouncementBar() {
   return (
@@ -54,6 +56,27 @@ export function Header() {
     document.body.style.overflow = menu ? "hidden" : "";
   }, [menu]);
 
+  // On small screens the header tucks away while scrolling down and returns on scroll up (CSS limits it to ≤960px).
+  const [tuck, setTuck] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (Math.abs(y - last) > 6) {
+          setTuck(y > last && y > 320);
+          last = y;
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const isActive = (to: string) => {
     const [p, q] = to.split("?");
     return pathname === p && (q ? qs === `?${q}` : !qs || p !== "/shop");
@@ -61,13 +84,13 @@ export function Header() {
 
   return (
     <>
-      <header className="header">
+      <header className={`header ${tuck && !menu && !search ? "tuck" : ""}`}>
         <div className="wrap header-in">
           <button className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label="Open menu">
             <MenuIcon />
           </button>
           <nav className="nav" aria-label="Primary">
-            {NAV.map((n) => (
+            {[...NAV, CONTACT_LINK].map((n) => (
               <NavLink key={n.to} to={n.to} className={() => (isActive(n.to) ? "active" : "")}>
                 {n.label}
               </NavLink>
@@ -100,7 +123,7 @@ export function Header() {
             <CloseIcon />
           </button>
         </div>
-        {[...NAV, { to: "/lookbook", label: "Lookbook" }, { to: "/about", label: "About" }].map((n) => (
+        {[...NAV, { to: "/lookbook", label: "Lookbook" }, { to: "/about", label: "About" }, CONTACT_LINK].map((n) => (
           <Link key={n.to} to={n.to} tabIndex={menu ? 0 : -1}>
             {n.label} <ArrowIcon />
           </Link>
@@ -110,6 +133,11 @@ export function Header() {
             My account <ArrowIcon />
           </a>
         )}
+        <div className="mnav-foot">
+          <span>Need help?</span>
+          <a href={`mailto:${CONTACT.email}`} tabIndex={menu ? 0 : -1}>{CONTACT.email}</a>
+          <a href={`tel:+${CONTACT.phoneDigits}`} tabIndex={menu ? 0 : -1}>{CONTACT.phone}</a>
+        </div>
       </nav>
 
       <SearchPanel open={search} onClose={() => setSearch(false)} />
@@ -206,6 +234,10 @@ export function Footer() {
           <div className="footer-brand">
             <Logo />
             <p className="body">Premium menswear streetwear. Quiet luxury, distinct edge — built for presence.</p>
+            <p className="footer-contact">
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <a href={`tel:+${CONTACT.phoneDigits}`}>{CONTACT.phone}</a>
+            </p>
           </div>
           <div>
             <h4 className="label">Shop</h4>
@@ -219,6 +251,7 @@ export function Footer() {
           <div>
             <h4 className="label">Help</h4>
             <ul>
+              <li><Link to="/contact">Contact us</Link></li>
               <li><Link to="/about#care">Delivery</Link></li>
               <li><Link to="/about#care">Returns &amp; exchanges</Link></li>
               <li><Link to="/about#care">Size guide</Link></li>
@@ -369,7 +402,7 @@ export function BagDrawer() {
             ) : (
               <>
                 <button className="btn btn-block" disabled>Checkout</button>
-                <p className="notice">Checkout runs on WooCommerce — set VITE_WP_URL to enable it.</p>
+                <p className="notice">Online checkout is coming soon.</p>
               </>
             )}
             <button className="text-link" style={{ justifySelf: "center", border: 0 }} onClick={() => setOpen(false)}>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ProductGrid } from "../components/Chrome";
 import { CashIcon, ReturnIcon, RulerIcon, TruckIcon } from "../components/Icons";
@@ -23,12 +23,30 @@ export default function ProductPage() {
   const [error, setError] = useState(false);
   const [active, setActive] = useState(0);
   const [guide, setGuide] = useState(false);
+  const buyRef = useRef<HTMLDivElement>(null);
+  const sizesRef = useRef<HTMLDivElement>(null);
+  const swipeX = useRef<number | null>(null);
+  const [stickyBuy, setStickyBuy] = useState(false);
 
   useEffect(() => {
     setSize("");
     setError(false);
     setActive(0);
   }, [slug]);
+
+  // Phones: show a fixed "Add to bag" bar whenever the main buttons are off screen.
+  const found = !!p;
+  useEffect(() => {
+    const el = buyRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setStickyBuy(!e.isIntersecting));
+    io.observe(el);
+    document.body.classList.add("has-sticky-buy");
+    return () => {
+      io.disconnect();
+      document.body.classList.remove("has-sticky-buy");
+    };
+  }, [found, slug]);
 
   // Black Edition pieces keep the black capsule theme.
   useEffect(() => {
@@ -47,6 +65,13 @@ export default function ProductPage() {
     setError(true);
     return false;
   };
+  const stickyAdd = () => {
+    if (size) return add(p, size);
+    setError(true);
+    sizesRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  const count = p.images.length;
+  const go = (d: number) => count > 1 && setActive((i) => (i + d + count) % count);
   const buyNow = () => {
     if (!need()) return;
     const url = checkoutUrl([{ productId: p.id, qty: 1, size }]);
@@ -72,7 +97,20 @@ export default function ProductPage() {
               </button>
             ))}
           </div>
-          <div className="main-img">{img && <img src={img.src} alt={img.alt} />}</div>
+          <div
+            className="main-img"
+            onPointerDown={(e) => (swipeX.current = e.clientX)}
+            onPointerUp={(e) => {
+              if (swipeX.current === null) return;
+              const dx = e.clientX - swipeX.current;
+              swipeX.current = null;
+              if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            }}
+            onPointerCancel={() => (swipeX.current = null)}
+          >
+            {img && <img src={img.src} alt={img.alt} draggable={false} />}
+            {count > 1 && <span className="img-count" aria-hidden>{active + 1} / {count}</span>}
+          </div>
         </div>
 
         <div className="pdp-info">
@@ -88,7 +126,7 @@ export default function ProductPage() {
           <p className="pdp-price">{money(p.price, p.currency.symbol)}</p>
           <p className="body">{p.description}</p>
 
-          <div>
+          <div ref={sizesRef}>
             <div className="pdp-row">
               <strong>Size{size && `: ${size}`}</strong>
               <button className="muted" style={{ display: "inline-flex", gap: 6, alignItems: "center", textDecoration: "underline" }} onClick={() => setGuide((g) => !g)}>
@@ -111,7 +149,7 @@ export default function ProductPage() {
             )}
           </div>
 
-          <div className="buy">
+          <div className="buy" ref={buyRef}>
             <button className="btn btn-block" disabled={!p.inStock} onClick={() => need() && add(p, size)}>
               {p.inStock ? "Add to bag" : "Sold out"}
             </button>
@@ -159,6 +197,18 @@ export default function ProductPage() {
         </div>
         <ProductGrid filter={(x) => x.id !== p.id && x.edition === p.edition} limit={4} />
       </section>
+
+      {p.inStock && (
+        <div className={`sticky-buy ${stickyBuy ? "on" : ""}`} aria-hidden={!stickyBuy}>
+          <div className="sticky-buy-info">
+            <strong>{p.name}</strong>
+            <span>{money(p.price, p.currency.symbol)}{size ? ` · Size ${size}` : ""}</span>
+          </div>
+          <button className="btn" onClick={stickyAdd} tabIndex={stickyBuy ? 0 : -1}>
+            {size ? "Add to bag" : "Choose size"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
