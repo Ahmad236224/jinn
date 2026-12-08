@@ -1,5 +1,5 @@
 export type Edition = "core" | "black";
-export type Category = "tees" | "hoodies" | "sets";
+export type Category = "trousers" | "hoodies" | "sets";
 
 export type ProductImage = { src: string; alt: string };
 

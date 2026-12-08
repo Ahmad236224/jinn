@@ -21,7 +21,7 @@ export default function HeroSlider() {
     {
       eyebrow: "New season · Collection 01",
       title: "Designed for presence.",
-      body: "Heavyweight tees and hoodies with considered silhouettes and precise detail. Made to move with confidence.",
+      body: "Heavyweight hoodies and printed wide-leg trousers, made with precise detail. Made to move with confidence.",
       cta: { to: "/shop", label: "Shop the collection" },
       alt: { to: "/lookbook", label: "View lookbook" },
       images: [{ src: shot("3433", "lg"), alt: "Two models in black JINN hoodies and printed trousers", pos: "50% 30%" }],
@@ -31,7 +31,7 @@ export default function HeroSlider() {
       title: "Everyday by design.",
       body: "Heavyweight hoodies with a dropped shoulder and a clean chest mark. Made to be worn every day.",
       cta: { to: "/shop?c=hoodies", label: "Shop hoodies" },
-      alt: { to: "/shop?c=tees", label: "Shop tees" },
+      alt: { to: "/shop?c=trousers", label: "Shop trousers" },
       images: [
         { src: shot("3344", "lg"), alt: "Model in a black JINN hoodie", pos: "50% 22%" },
         { src: shot("3370", "lg"), alt: "Model in a black JINN hoodie", pos: "50% 22%" },

@@ -115,7 +115,7 @@ function HeroFull() {
       <div className="wrap hx-full-copy">
         <p className="label">New season · Collection 01</p>
         <h1 className="display">Designed for presence.</h1>
-        <p className="body">Heavyweight tees and hoodies with considered silhouettes and precise detail.</p>
+        <p className="body">Heavyweight hoodies and printed wide-leg trousers, made with precise detail.</p>
         <Actions light />
       </div>
     </section>
@@ -160,7 +160,7 @@ function HeroType() {
           </span>
         </h1>
         <div className="hx-type-foot">
-          <p className="body">Heavyweight tees and hoodies with considered silhouettes and precise detail. Made to move with confidence.</p>
+          <p className="body">Heavyweight hoodies and printed wide-leg trousers, made with precise detail. Made to move with confidence.</p>
           <Actions />
         </div>
       </div>

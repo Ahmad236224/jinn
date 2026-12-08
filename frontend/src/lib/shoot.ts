@@ -25,6 +25,8 @@ const PRODUCT_SHOTS: Record<string, [string, string][]> = {
   "back-print-hoodie-obsidian": [["3351", "Black JINN hoodie with white back print"], ["3377", "Back print on a black JINN hoodie"]],
   "black-edition-hoodie-no-01": [["3533", "Black JINN hoodie after dark"], ["3535", "Black JINN hoodie, close"]],
 };
+// WordPress gives the Black Edition hoodie a longer address; use the same photos there.
+PRODUCT_SHOTS["black-edition-hoodie-obsidian-silver-be-001"] = PRODUCT_SHOTS["black-edition-hoodie-no-01"];
 
 export function withShoot<T extends { slug: string; images: { src: string; alt: string }[] }>(p: T): T {
   const s = PRODUCT_SHOTS[p.slug];

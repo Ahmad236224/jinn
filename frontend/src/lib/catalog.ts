@@ -1,4 +1,5 @@
 import type { Product } from "./types";
+import { shot } from "./shoot";
 
 /**
  * Built-in catalogue. Used when VITE_WP_URL is not set or WordPress is unreachable,
@@ -13,46 +14,85 @@ const PKR = { code: "PKR", symbol: "Rs." };
 const SIZES = ["S", "M", "L", "XL", "XXL"];
 
 export const CATALOG: Product[] = [
+  // SAMPLE trouser listings made from the shoot photos: replace names, prices and details with the real ones.
   {
-    id: 1001,
-    slug: "essential-tee-white",
-    name: "Essential Tee",
-    style: "STYLE 001",
-    colour: "White",
-    category: "tees",
+    id: 1005,
+    slug: "wide-leg-trouser-obsidian",
+    name: "Wide-Leg Trouser",
+    style: "STYLE 005",
+    colour: "Obsidian",
+    category: "trousers",
     edition: "core",
-    tagline: "Everyday by design.",
-    description:
-      "A heavyweight oversized tee cut with a dropped shoulder and a clean, structured drape. Small chest wordmark in obsidian.",
-    details: ["240 GSM combed cotton jersey", "Oversized fit, dropped shoulder", "Ribbed crew neck", "Woven JINN neck label"],
-    price: 6500,
+    tagline: "Made to move.",
+    description: "Black wide-leg trousers with a white graphic printed down the leg. Wear them with the matching hoodie.",
+    details: ["Wide-leg fit", "Printed leg graphic", "Drawcord waist"],
+    price: 8500, // SAMPLE price: change in WordPress
     currency: PKR,
     sizes: SIZES,
     inStock: true,
     images: [
-      { src: img("tee-white-lifestyle.jpg"), alt: "Model wearing the JINN Essential Tee in white" },
-      { src: img("label-woven-white.jpg"), alt: "Woven JINN neck label" },
+      { src: shot("3340", "lg"), alt: "Black JINN wide-leg trousers with white printed graphic" },
+      { src: shot("3306", "lg"), alt: "Model in black JINN trousers and hoodie" },
     ],
   },
   {
-    id: 1002,
-    slug: "essential-tee-obsidian",
-    name: "Essential Tee",
-    style: "STYLE 002",
-    colour: "Obsidian",
-    category: "tees",
+    id: 1006,
+    slug: "wide-leg-trouser-grey",
+    name: "Wide-Leg Trouser",
+    style: "STYLE 006",
+    colour: "Grey",
+    category: "trousers",
     edition: "core",
-    tagline: "Craft. Cut. Intentional form.",
-    description:
-      "The Essential Tee in obsidian. Centre-front wordmark printed in white, placed and scaled to the brand standard.",
-    details: ["240 GSM combed cotton jersey", "Oversized fit", "Centre-front print, 250 mm", "Pre-washed for minimal shrinkage"],
-    price: 6500,
+    tagline: "Made to move.",
+    description: "Grey wide-leg trousers with a script graphic printed down the leg.",
+    details: ["Wide-leg fit", "Printed leg graphic", "Drawcord waist"],
+    price: 8500, // SAMPLE price: change in WordPress
     currency: PKR,
     sizes: SIZES,
     inStock: true,
     images: [
-      { src: img("tee-obsidian-front.jpg"), alt: "JINN Essential Tee in obsidian on a form" },
-      { src: img("hang-tag-black.jpg"), alt: "Matte black JINN hang tag" },
+      { src: shot("3538", "lg"), alt: "Grey JINN wide-leg trousers with script print" },
+      { src: shot("3540", "lg"), alt: "Grey JINN trousers worn with a black hoodie" },
+    ],
+  },
+  {
+    id: 1007,
+    slug: "wide-leg-trouser-pink",
+    name: "Wide-Leg Trouser",
+    style: "STYLE 007",
+    colour: "Pink",
+    category: "trousers",
+    edition: "core",
+    tagline: "Made to move.",
+    description: "Pink wide-leg trousers with a white graphic printed down the leg.",
+    details: ["Wide-leg fit", "Printed leg graphic", "Drawcord waist"],
+    price: 8500, // SAMPLE price: change in WordPress
+    currency: PKR,
+    sizes: SIZES,
+    inStock: true,
+    images: [
+      { src: shot("3549", "lg"), alt: "Pink JINN wide-leg trousers with printed graphic" },
+      { src: shot("3564", "lg"), alt: "Model in pink JINN trousers and a camo jacket" },
+    ],
+  },
+  {
+    id: 1008,
+    slug: "wide-leg-trouser-mint",
+    name: "Wide-Leg Trouser",
+    style: "STYLE 008",
+    colour: "Mint",
+    category: "trousers",
+    edition: "core",
+    tagline: "Made to move.",
+    description: "Mint wide-leg trousers with a printed graphic down the leg and a drawcord waist.",
+    details: ["Wide-leg fit", "Printed leg graphic", "Drawcord waist"],
+    price: 8500, // SAMPLE price: change in WordPress
+    currency: PKR,
+    sizes: SIZES,
+    inStock: true,
+    images: [
+      { src: shot("3547", "lg"), alt: "Mint JINN wide-leg trousers with printed graphic" },
+      { src: shot("3545", "lg"), alt: "Model in mint JINN trousers and a pink sweatshirt" },
     ],
   },
   {
@@ -117,28 +157,6 @@ export const CATALOG: Product[] = [
     images: [
       { src: img("hoodie-back-print.jpg"), alt: "Black Edition hoodie, back view" },
       { src: img("box-black.jpg"), alt: "Matte black Black Edition box with silver seal" },
-    ],
-  },
-  {
-    id: 2002,
-    slug: "black-edition-tee-no-02",
-    name: "Black Edition Tee",
-    style: "BE / 002",
-    colour: "Obsidian",
-    category: "tees",
-    edition: "black",
-    tagline: "Not louder. Sharper.",
-    description:
-      "Mercerised heavyweight jersey with a high-density white wordmark. Tonal neck tape and an individually numbered hang tag.",
-    details: ["260 GSM mercerised cotton", "High-density print", "Numbered hang tag", "Tissue-wrapped in edition box"],
-    price: 9500,
-    currency: PKR,
-    sizes: SIZES,
-    inStock: true,
-    run: 200,
-    images: [
-      { src: img("tee-obsidian-front.jpg"), alt: "Black Edition tee on a form" },
-      { src: img("hang-tag-black.jpg"), alt: "Black Edition numbered hang tag" },
     ],
   },
   {

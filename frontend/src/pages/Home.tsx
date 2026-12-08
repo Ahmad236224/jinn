@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import Hero from "../components/HeroStyles";
 import { Newsletter, ProductCard, Reveal } from "../components/Chrome";
 import { ArrowIcon, CashIcon, ReturnIcon, ShieldIcon, TruckIcon } from "../components/Icons";
-import { img } from "../lib/catalog";
 import { money, useCatalog } from "../lib/store";
 import { DELIVERY } from "../lib/wp";
 import type { Product } from "../lib/types";
@@ -18,7 +17,7 @@ export function TrustStrip() {
     { icon: <TruckIcon />, t: "Free delivery", d: `On orders over ${money(DELIVERY.freeOver)}` },
     { icon: <CashIcon />, t: "Cash on delivery", d: "Pay when it arrives" },
     { icon: <ReturnIcon />, t: "14-day returns", d: "Easy size exchanges" },
-    { icon: <ShieldIcon />, t: "Premium fabrics", d: "240–480 GSM cotton" },
+    { icon: <ShieldIcon />, t: "Premium fabrics", d: "420–480 GSM fleece" },
   ];
   return (
     <section className="trust" aria-label="Why shop with JINN">
@@ -56,7 +55,7 @@ function Marquee() {
 
 const TABS: { key: string; label: string; test: (p: Product) => boolean }[] = [
   { key: "all", label: "New in", test: () => true },
-  { key: "tees", label: "Tees", test: (p) => p.category === "tees" },
+  { key: "trousers", label: "Trousers", test: (p) => p.category === "trousers" },
   { key: "hoodies", label: "Hoodies", test: (p) => p.category === "hoodies" },
   { key: "black", label: "Black Edition", test: (p) => p.edition === "black" },
 ];
@@ -99,10 +98,10 @@ function ShopTheLook() {
   const { products } = useCatalog();
   const [open, setOpen] = useState(false);
   const find = (slug: string, fallback: (p: Product) => boolean) => products.find((p) => p.slug === slug) ?? products.find(fallback);
-  const tee = find("signature-hoodie-obsidian", (p) => p.category === "hoodies" && p.edition === "core");
+  const main = find("signature-hoodie-obsidian", (p) => p.category === "hoodies" && p.edition === "core");
   const picks = [
-    { p: tee, note: "Hoodie" },
-    { p: find("back-print-hoodie-obsidian", (p) => p.category === "hoodies" && p !== tee), note: "With back print" },
+    { p: main, note: "Hoodie" },
+    { p: find("back-print-hoodie-obsidian", (p) => p.category === "hoodies" && p !== main), note: "With back print" },
     { p: find("black-edition-hoodie-no-01", (p) => p.category === "hoodies" && p.edition === "black"), note: "Black Edition" },
   ].filter((x): x is { p: Product; note: string } => !!x.p);
 
@@ -111,24 +110,24 @@ function ShopTheLook() {
       <div className="stl">
         <Reveal className="stl-media">
           <img src={shot("3370", "lg")} alt="Model in a black JINN hoodie" loading="lazy" onClick={() => setOpen(false)} />
-          {tee && (
+          {main && (
             <>
               <button
                 className="hotspot"
                 style={{ left: "50%", top: "56%" }}
-                aria-label={`${tee.name} — show product`}
+                aria-label={`${main.name} — show product`}
                 aria-expanded={open}
                 onClick={() => setOpen(true)}
                 onMouseEnter={() => setOpen(true)}
               >
                 +
               </button>
-              <Link to={`/product/${tee.slug}`} className={`hot-card ${open ? "on" : ""}`} onMouseLeave={() => setOpen(false)}>
-                <img src={tee.images[0]?.src} alt="" />
+              <Link to={`/product/${main.slug}`} className={`hot-card ${open ? "on" : ""}`} onMouseLeave={() => setOpen(false)}>
+                <img src={main.images[0]?.src} alt="" />
                 <span>
-                  <span className="card-name" style={{ display: "block" }}>{tee.name}</span>
-                  <span className="card-sub" style={{ display: "block" }}>{tee.colour}</span>
-                  <span className="price" style={{ display: "block", fontSize: 14 }}>{money(tee.price, tee.currency.symbol)}</span>
+                  <span className="card-name" style={{ display: "block" }}>{main.name}</span>
+                  <span className="card-sub" style={{ display: "block" }}>{main.colour}</span>
+                  <span className="price" style={{ display: "block", fontSize: 14 }}>{money(main.price, main.currency.symbol)}</span>
                 </span>
               </Link>
             </>
@@ -166,7 +165,7 @@ const FAQS = [
   ["How long does delivery take?", `Orders are delivered across Pakistan in 3–5 working days. Standard delivery is ${money(DELIVERY.fee)}, and free on orders over ${money(DELIVERY.freeOver)}.`],
   ["Can I pay cash on delivery?", "Yes. Cash on delivery is available on every order — our courier will call before delivering."],
   ["What if it doesn't fit?", "Unworn pieces with tags attached can be returned or exchanged for another size within 14 days of delivery."],
-  ["How do JINN pieces fit?", "Our tees and hoodies have a relaxed, oversized fit. Take your usual size, or size down for a closer fit. Every product page has a size guide."],
+  ["How do JINN pieces fit?", "Our hoodies and trousers have a relaxed, oversized fit. Take your usual size, or size down for a closer fit. Hoodie pages have a size guide."],
   ["What is Black Edition?", "Black Edition is our limited capsule: individually numbered pieces in deep matte black, delivered in a rigid presentation box with an edition card."],
   ["How do I follow my order?", "You'll get an order confirmation by email. If you create an account at checkout, you can follow your orders under My account."],
 ];
@@ -185,7 +184,7 @@ export default function Home() {
         </div>
         <div className="cats">
           {[
-            { to: "/shop?c=tees", src: img("tee-obsidian-front.jpg"), t: "Tees", d: "Oversized, 240 GSM" },
+            { to: "/shop?c=trousers", src: shot("3340"), t: "Trousers", d: "Wide-leg, printed" },
             { to: "/shop?c=hoodies", src: shot("3338"), t: "Hoodies", d: "Brushed fleece, 420 GSM" },
             { to: "/black-edition", src: shot("3535"), t: "Black Edition", d: "Limited, numbered pieces" },
           ].map((c, i) => (
@@ -235,7 +234,7 @@ export default function Home() {
             <p className="label muted">The details</p>
             <h2 className="h2" style={{ marginTop: 10 }}>Made properly. Finished precisely.</h2>
             <ul className="quality-list">
-              <li><span>Fabric</span><span>240–480 GSM combed cotton and brushed fleece</span></li>
+              <li><span>Fabric</span><span>420–480 GSM brushed fleece hoodies</span></li>
               <li><span>Fit</span><span>Relaxed, dropped-shoulder silhouettes in S–XXL</span></li>
               <li><span>Finish</span><span>Woven neck labels, tonal stitching, metal-tipped cords</span></li>
               <li><span>Care</span><span>Pre-washed for minimal shrinkage</span></li>

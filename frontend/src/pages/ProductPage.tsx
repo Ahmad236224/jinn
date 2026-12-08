@@ -132,9 +132,11 @@ export default function ProductPage() {
           <div ref={sizesRef}>
             <div className="pdp-row">
               <strong>Size{size && `: ${size}`}</strong>
-              <button className="muted" style={{ display: "inline-flex", gap: 6, alignItems: "center", textDecoration: "underline" }} onClick={() => setGuide((g) => !g)}>
-                <RulerIcon width={18} height={18} /> Size guide
-              </button>
+              {p.category !== "trousers" && ( // the chart below is for tops; trouser sizes to come
+                <button className="muted" style={{ display: "inline-flex", gap: 6, alignItems: "center", textDecoration: "underline" }} onClick={() => setGuide((g) => !g)}>
+                  <RulerIcon width={18} height={18} /> Size guide
+                </button>
+              )}
             </div>
             <div className="sizes" role="group" aria-label="Choose a size">
               {p.sizes.map((s) => (
@@ -144,7 +146,7 @@ export default function ProductPage() {
               ))}
             </div>
             {error && <p className="size-error" role="alert" style={{ marginTop: 8 }}>Please select a size.</p>}
-            {guide && (
+            {guide && p.category !== "trousers" && (
               <table className="size-table" style={{ marginTop: 14 }}>
                 <thead><tr><th>Size</th><th>Chest (cm)</th><th>Length</th><th>Shoulder</th></tr></thead>
                 <tbody>{SIZE_GUIDE.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>

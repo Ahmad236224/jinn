@@ -36,7 +36,7 @@ function jinn_activate() {
 
 function jinn_ensure_categories() {
     $cats = [
-        'tees'          => 'Tees',
+        'trousers'      => 'Trousers',
         'hoodies'       => 'Hoodies',
         'sets'          => 'Sets',
         'core'          => 'Core Collection',

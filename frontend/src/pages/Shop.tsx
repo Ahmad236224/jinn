@@ -7,11 +7,11 @@ import { PAGES } from "../lib/seo";
 
 const CATS = [
   ["", "All"],
-  ["tees", "Tees"],
+  ["trousers", "Trousers"],
   ["hoodies", "Hoodies"],
   ["sets", "Gift sets"],
 ] as const;
-const TITLES: Record<string, string> = { "": "Shop all", tees: "Tees", hoodies: "Hoodies", sets: "Gift sets" };
+const TITLES: Record<string, string> = { "": "Shop all", trousers: "Trousers", hoodies: "Hoodies", sets: "Gift sets" };
 
 export default function Shop() {
   const [params, setParams] = useSearchParams();

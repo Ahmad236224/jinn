@@ -17,11 +17,11 @@ export type Meta = {
 };
 
 export const SHARE_IMAGE = "/og/jinn-share.jpg";
-const DEFAULT = "Premium menswear streetwear — heavyweight tees, hoodies and limited Black Edition pieces. Cash on delivery across Pakistan.";
+const DEFAULT = "Premium menswear streetwear — heavyweight hoodies, printed trousers and limited Black Edition pieces. Cash on delivery across Pakistan.";
 
 export const PAGES: Record<string, Meta> = {
   "/": { title: "JINN — Designed for presence", description: DEFAULT, schema: (abs) => siteSchema(abs) },
-  "/shop": { title: "Shop all", description: "Heavyweight tees, hoodies and gift sets from JINN. Free delivery over Rs. 10,000 and cash on delivery across Pakistan." },
+  "/shop": { title: "Shop all", description: "Heavyweight hoodies, printed trousers and gift sets from JINN. Free delivery over Rs. 10,000 and cash on delivery across Pakistan." },
   "/black-edition": {
     title: "Black Edition",
     description: "Limited, individually numbered pieces in deep matte black, delivered in a rigid presentation box.",

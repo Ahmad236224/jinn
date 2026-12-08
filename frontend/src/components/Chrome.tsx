@@ -27,7 +27,7 @@ export function Reveal({ children, d = 0, className = "" }: { children: ReactNod
 
 const NAV = [
   { to: "/shop", label: "Shop all" },
-  { to: "/shop?c=tees", label: "Tees" },
+  { to: "/shop?c=trousers", label: "Trousers" },
   { to: "/shop?c=hoodies", label: "Hoodies" },
   { to: "/black-edition", label: "Black Edition" },
 ];
@@ -170,7 +170,7 @@ function SearchPanel({ open, onClose }: { open: boolean; onClose: () => void }) 
         <div className="wrap">
           <div className="search-bar">
             <SearchIcon />
-            <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tees, hoodies, Black Edition…" aria-label="Search products" />
+            <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search hoodies, trousers, Black Edition…" aria-label="Search products" />
             <button className="icon-btn" onClick={onClose} aria-label="Close search">
               <CloseIcon />
             </button>
@@ -245,7 +245,7 @@ export function Footer() {
             <h4 className="label">Shop</h4>
             <ul>
               <li><Link to="/shop">Shop all</Link></li>
-              <li><Link to="/shop?c=tees">Tees</Link></li>
+              <li><Link to="/shop?c=trousers">Trousers</Link></li>
               <li><Link to="/shop?c=hoodies">Hoodies</Link></li>
               <li><Link to="/black-edition">Black Edition</Link></li>
             </ul>

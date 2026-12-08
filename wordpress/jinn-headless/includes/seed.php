@@ -10,16 +10,38 @@ if (!defined('ABSPATH')) {
 function jinn_seed_data() {
     $sizes = ['S', 'M', 'L', 'XL', 'XXL'];
     return [
-        ['sku' => 'JINN-001', 'name' => 'Essential Tee', 'style' => 'STYLE 001', 'colour' => 'White', 'cats' => ['tees', 'core'], 'price' => 6500,
-         'tagline' => 'Everyday by design.',
-         'desc' => 'A heavyweight oversized tee cut with a dropped shoulder and a clean, structured drape. Small chest wordmark in obsidian.',
-         'details' => "240 GSM combed cotton jersey\nOversized fit, dropped shoulder\nRibbed crew neck\nWoven JINN neck label",
-         'images' => ['tee-white-lifestyle.jpg', 'label-woven-white.jpg'], 'sizes' => $sizes],
-        ['sku' => 'JINN-002', 'name' => 'Essential Tee', 'style' => 'STYLE 002', 'colour' => 'Obsidian', 'cats' => ['tees', 'core'], 'price' => 6500,
-         'tagline' => 'Craft. Cut. Intentional form.',
-         'desc' => 'The Essential Tee in obsidian. Centre-front wordmark printed in white, placed and scaled to the brand standard.',
-         'details' => "240 GSM combed cotton jersey\nOversized fit\nCentre-front print, 250 mm\nPre-washed for minimal shrinkage",
-         'images' => ['tee-obsidian-front.jpg', 'hang-tag-black.jpg'], 'sizes' => $sizes],
+        // SAMPLE listing from the shoot photos: replace name, price and details with the real ones.
+        ['sku' => 'JINN-005', 'name' => 'Wide-Leg Trouser', 'style' => 'STYLE 005', 'colour' => 'Obsidian', 'cats' => ['trousers', 'core'], 'price' => 8500,
+         'tagline' => 'Made to move.',
+         'desc' => 'Black wide-leg trousers with a white graphic printed down the leg. Wear them with the matching hoodie.',
+         'details' => "Wide-leg fit
+Printed leg graphic
+Drawcord waist",
+         'images' => ['trouser-obsidian-1.jpg', 'trouser-obsidian-2.jpg'], 'sizes' => $sizes],
+        // SAMPLE listing from the shoot photos: replace name, price and details with the real ones.
+        ['sku' => 'JINN-006', 'name' => 'Wide-Leg Trouser', 'style' => 'STYLE 006', 'colour' => 'Grey', 'cats' => ['trousers', 'core'], 'price' => 8500,
+         'tagline' => 'Made to move.',
+         'desc' => 'Grey wide-leg trousers with a script graphic printed down the leg.',
+         'details' => "Wide-leg fit
+Printed leg graphic
+Drawcord waist",
+         'images' => ['trouser-grey-1.jpg', 'trouser-grey-2.jpg'], 'sizes' => $sizes],
+        // SAMPLE listing from the shoot photos: replace name, price and details with the real ones.
+        ['sku' => 'JINN-007', 'name' => 'Wide-Leg Trouser', 'style' => 'STYLE 007', 'colour' => 'Pink', 'cats' => ['trousers', 'core'], 'price' => 8500,
+         'tagline' => 'Made to move.',
+         'desc' => 'Pink wide-leg trousers with a white graphic printed down the leg.',
+         'details' => "Wide-leg fit
+Printed leg graphic
+Drawcord waist",
+         'images' => ['trouser-pink-1.jpg', 'trouser-pink-2.jpg'], 'sizes' => $sizes],
+        // SAMPLE listing from the shoot photos: replace name, price and details with the real ones.
+        ['sku' => 'JINN-008', 'name' => 'Wide-Leg Trouser', 'style' => 'STYLE 008', 'colour' => 'Mint', 'cats' => ['trousers', 'core'], 'price' => 8500,
+         'tagline' => 'Made to move.',
+         'desc' => 'Mint wide-leg trousers with a printed graphic down the leg and a drawcord waist.',
+         'details' => "Wide-leg fit
+Printed leg graphic
+Drawcord waist",
+         'images' => ['trouser-mint-1.jpg', 'trouser-mint-2.jpg'], 'sizes' => $sizes],
         ['sku' => 'JINN-003', 'name' => 'Signature Hoodie', 'style' => 'STYLE 003', 'colour' => 'Obsidian', 'cats' => ['hoodies', 'core'], 'price' => 12500,
          'tagline' => 'Designed for presence.',
          'desc' => 'Brushed-back heavyweight fleece with a structured hood and silver-tipped drawcords. Small chest wordmark, 80 mm.',
@@ -35,11 +57,6 @@ function jinn_seed_data() {
          'desc' => 'The capsule piece. Deep matte fleece, tonal stitching and a silver-foil back mark. Numbered and presented in the rigid Black Edition box.',
          'details' => "480 GSM loopback fleece\nSilver-foil back mark\nNumbered edition card\nRigid gift box with silver seal",
          'images' => ['hoodie-back-print.jpg', 'box-black.jpg'], 'sizes' => $sizes],
-        ['sku' => 'JINN-BE-002', 'name' => 'Black Edition Tee', 'style' => 'BE / 002', 'colour' => 'Obsidian', 'cats' => ['tees', 'black-edition'], 'price' => 9500, 'run' => 200,
-         'tagline' => 'Not louder. Sharper.',
-         'desc' => 'Mercerised heavyweight jersey with a high-density white wordmark. Tonal neck tape and an individually numbered hang tag.',
-         'details' => "260 GSM mercerised cotton\nHigh-density print\nNumbered hang tag\nTissue-wrapped in edition box",
-         'images' => ['tee-obsidian-front.jpg', 'hang-tag-black.jpg'], 'sizes' => $sizes],
         ['sku' => 'JINN-BE-003', 'name' => 'Presentation Set', 'style' => 'BE / 003', 'colour' => 'Obsidian / White', 'cats' => ['sets', 'black-edition'], 'price' => 24000, 'run' => 100,
          'tagline' => 'The art of presence.',
          'desc' => 'One Black Edition tee and one Essential Tee in white, tissue-wrapped in the rigid presentation box with hang tag and edition card.',

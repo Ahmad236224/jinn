@@ -34,7 +34,7 @@ function toProduct(p: StoreProduct): Product {
   const cats = p.categories.map((c) => c.slug);
   const jinn = p.extensions?.jinn ?? {};
   const attr = (n: string) => p.attributes.find((a) => a.name.toLowerCase() === n)?.terms.map((t) => t.name) ?? [];
-  const category: Category = cats.includes("hoodies") ? "hoodies" : cats.includes("sets") ? "sets" : "tees";
+  const category: Category = cats.includes("trousers") ? "trousers" : cats.includes("sets") ? "sets" : "hoodies";
   const minor = p.prices.currency_minor_unit ?? 0;
   return {
     id: p.id,
@@ -63,7 +63,8 @@ export function loadProducts() {
   cache = (async () => {
     if (!WP_URL) return { products: CATALOG, source: "local" as const };
     try {
-      const res = await fetch(`${WP_URL}/wp-json/wc/store/v1/products?per_page=100&orderby=menu_order&order=asc`);
+      // no-cache: always check WordPress for the latest products (it sends no cache rules, so browsers keep old copies)
+      const res = await fetch(`${WP_URL}/wp-json/wc/store/v1/products?per_page=100&orderby=menu_order&order=asc`, { cache: "no-cache" });
       if (!res.ok) throw new Error(String(res.status));
       const list = ((await res.json()) as StoreProduct[]).map(toProduct).map(withShoot);
       if (!list.length) throw new Error("empty");
