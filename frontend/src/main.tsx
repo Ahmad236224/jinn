@@ -1,9 +1,8 @@
 import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import "@fontsource/grenze-gotisch/500.css";
-import "@fontsource/grenze-gotisch/600.css";
-import "@fontsource/grenze-gotisch/700.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-700.css";
 import "@fontsource/lato/400.css";
 import "@fontsource/lato/700.css";
 import "./styles/global.css";

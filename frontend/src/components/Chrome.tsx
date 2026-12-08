@@ -273,15 +273,13 @@ export function Footer() {
             <Link to="/privacy">Privacy policy</Link>
             <Link to="/terms">Terms &amp; conditions</Link>
           </span>
-          <span className="pay" aria-label="Payment options">
-            <span>Cash on delivery</span>
-          </span>
+          <a className="made-by" href="https://quishub.com/" target="_blank" rel="noopener">
+            <span>Made by</span>
+            <span className="made-by-badge">
+              <img src={`${import.meta.env.BASE_URL}images/quishub-logo.webp`} alt="Quishub" width="256" height="82" loading="lazy" />
+            </span>
+          </a>
         </div>
-        <a className="made-by" href="https://quishub.com/" target="_blank" rel="noopener">
-          <span>Made by</span>
-          <img className="made-by-light" src={`${import.meta.env.BASE_URL}images/quishub-logo-light.png`} alt="Quishub" width="140" height="45" loading="lazy" />
-          <img className="made-by-dark" src={`${import.meta.env.BASE_URL}images/quishub-logo-dark.png`} alt="Quishub" width="140" height="45" loading="lazy" />
-        </a>
       </div>
     </footer>
   );
