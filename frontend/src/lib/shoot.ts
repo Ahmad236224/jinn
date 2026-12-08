@@ -1,11 +1,32 @@
-/** Photos from the JINN shoot (public/images/shoot), in 640px (-sm) and 1400px (-lg) versions. */
+/**
+ * Photos from the JINN shoot (public/images/shoot). Each file has a small (-sm, 640px)
+ * and a large (-lg, 1400px) version.
+ */
 export const shot = (id: string, size: "sm" | "lg" = "sm") => `${import.meta.env?.BASE_URL ?? "/"}images/shoot/dsc0${id}-${size}.jpg`;
 
-/** Photos for the home page "As worn" section. */
+/** Group and detail shots for the home page "As worn" section. */
 export const ON_SET = [
   { id: "3500", alt: "Four models in black JINN hoodies and printed trousers" },
   { id: "3338", alt: "Model in a black JINN hoodie" },
   { id: "3591", alt: "Two models in pink and camo JINN pieces against a dark wall" },
   { id: "3420", alt: "Two models in matching black JINN hoodies and printed trousers" },
   { id: "3603", alt: "Two models in pastel JINN pieces under green light" },
+  { id: "3380", alt: "Two models in black JINN sets, one seated" },
+  { id: "3433", alt: "Two models side by side in black JINN sets" },
+  { id: "3340", alt: "Close-up of the printed wide-leg trousers" },
 ];
+
+/**
+ * Stand-in photos for hoodie products until real product photos arrive.
+ * Delete an entry (or this whole map) once the product has its own photos in WordPress.
+ */
+const PRODUCT_SHOTS: Record<string, [string, string][]> = {
+  "signature-hoodie-obsidian": [["3338", "Model in a black JINN hoodie"], ["3344", "Black JINN hoodie, front"]],
+  "back-print-hoodie-obsidian": [["3351", "Black JINN hoodie with white back print"], ["3377", "Back print on a black JINN hoodie"]],
+  "black-edition-hoodie-no-01": [["3533", "Black JINN hoodie after dark"], ["3535", "Black JINN hoodie, close"]],
+};
+
+export function withShoot<T extends { slug: string; images: { src: string; alt: string }[] }>(p: T): T {
+  const s = PRODUCT_SHOTS[p.slug];
+  return s ? { ...p, images: s.map(([id, alt]) => ({ src: shot(id, "lg"), alt })) } : p;
+}

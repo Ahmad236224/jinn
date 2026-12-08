@@ -3,6 +3,7 @@ import Logo from "../components/Logo";
 import { ProductGrid, Reveal } from "../components/Chrome";
 import { ArrowIcon, BoxIcon, CashIcon, StarIcon } from "../components/Icons";
 import { img } from "../lib/catalog";
+import { shot } from "../lib/shoot";
 import { usePageMeta } from "../lib/usePageMeta";
 
 /**
@@ -27,7 +28,7 @@ export default function BlackEdition() {
           </div>
         </div>
         <div className="be-hero-media">
-          <img src={img("hoodie-back-print.jpg")} alt="Back of the JINN Black Edition hoodie" fetchPriority="high" />
+          <img src={shot("3533", "lg")} alt="Model in a black JINN hoodie against a dark wall" fetchPriority="high" style={{ objectPosition: "50% 25%" }} />
         </div>
       </section>
 

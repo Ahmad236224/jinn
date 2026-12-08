@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowIcon } from "./Icons";
-import { img } from "../lib/catalog";
-import { money, useCatalog } from "../lib/store";
+import { shot } from "../lib/shoot";
 
 type Slide = {
   eyebrow: string;
@@ -17,8 +16,6 @@ type Slide = {
 const DURATION = 6500;
 
 export default function HeroSlider() {
-  const { products } = useCatalog();
-  const teeFrom = Math.min(...products.filter((p) => p.category === "tees" && p.edition === "core").map((p) => p.price), Infinity);
 
   const slides: Slide[] = [
     {
@@ -27,17 +24,17 @@ export default function HeroSlider() {
       body: "Heavyweight tees and hoodies with considered silhouettes and precise detail. Made to move with confidence.",
       cta: { to: "/shop", label: "Shop the collection" },
       alt: { to: "/lookbook", label: "View lookbook" },
-      images: [{ src: img("storefront-hero.jpg"), alt: "Model wearing the JINN Signature Hoodie in obsidian", pos: "62% 25%" }],
+      images: [{ src: shot("3433", "lg"), alt: "Two models in black JINN hoodies and printed trousers", pos: "50% 30%" }],
     },
     {
-      eyebrow: "The Essential Tee · 240 GSM",
+      eyebrow: "Hoodies · Brushed fleece",
       title: "Everyday by design.",
-      body: `Oversized heavyweight tees in white and obsidian, cut with a dropped shoulder and a clean drape.${Number.isFinite(teeFrom) ? ` From ${money(teeFrom)}.` : ""}`,
-      cta: { to: "/shop?c=tees", label: "Shop tees" },
-      alt: { to: "/shop?c=hoodies", label: "Shop hoodies" },
+      body: "Heavyweight hoodies with a dropped shoulder and a clean chest mark. Made to be worn every day.",
+      cta: { to: "/shop?c=hoodies", label: "Shop hoodies" },
+      alt: { to: "/shop?c=tees", label: "Shop tees" },
       images: [
-        { src: img("tee-white-lifestyle.jpg"), alt: "Model wearing the Essential Tee in white", pos: "50% 30%" },
-        { src: img("tee-obsidian-front.jpg"), alt: "Essential Tee in obsidian on a form", pos: "50% 40%" },
+        { src: shot("3344", "lg"), alt: "Model in a black JINN hoodie", pos: "50% 22%" },
+        { src: shot("3370", "lg"), alt: "Model in a black JINN hoodie", pos: "50% 22%" },
       ],
     },
     {
@@ -46,8 +43,8 @@ export default function HeroSlider() {
       body: "Limited, individually numbered pieces in deep matte black — delivered in a rigid presentation box.",
       cta: { to: "/black-edition", label: "Explore Black Edition" },
       images: [
-        { src: img("hoodie-back-print.jpg"), alt: "Back of the Black Edition hoodie", pos: "50% 35%" },
-        { src: img("box-presentation.jpg"), alt: "Black Edition presentation box", pos: "50% 50%" },
+        { src: shot("3533", "lg"), alt: "Model in a black JINN hoodie against a dark wall", pos: "50% 25%" },
+        { src: shot("3363", "lg"), alt: "Back of a black JINN hoodie with script print", pos: "50% 25%" },
       ],
       dark: true,
     },

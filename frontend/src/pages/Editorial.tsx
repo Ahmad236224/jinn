@@ -1,19 +1,39 @@
 import { Link } from "react-router-dom";
 import { Newsletter, Reveal } from "../components/Chrome";
-import { img } from "../lib/catalog";
+import { shot } from "../lib/shoot";
 import { money } from "../lib/store";
 import { DELIVERY } from "../lib/wp";
 import { TrustStrip } from "./Home";
 import { usePageMeta } from "../lib/usePageMeta";
 import { NOT_FOUND } from "../lib/seo";
 
+/** Lookbook photos from the shoot: [photo id, caption, link]. */
+const H = "/shop?c=hoodies";
 const LOOKS = [
-  ["hoodie-signature-lifestyle.jpg", "Signature Hoodie — Obsidian", "/shop?c=hoodies"],
-  ["tee-white-lifestyle.jpg", "Essential Tee — White", "/shop?c=tees"],
-  ["hoodie-back-print.jpg", "Back Print Hoodie — Obsidian", "/shop?c=hoodies"],
-  ["tee-obsidian-front.jpg", "Essential Tee — Obsidian", "/shop?c=tees"],
-  ["box-presentation.jpg", "Black Edition — Presentation Set", "/black-edition"],
-  ["edge-tab-detail.jpg", "Detail — Edge brand tab", "/shop"],
+  ["3500", "Black hoodies, printed trousers", H],
+  ["3344", "Black hoodie", H],
+  ["3351", "Hoodie, white back print", H],
+  ["3272", "Black hoodie, wide-leg trousers", H],
+  ["3363", "Hoodie, script back print", H],
+  ["3370", "Black hoodie", H],
+  ["3420", "Matching black sets", H],
+  ["3338", "Black hoodie", H],
+  ["3377", "Back print", H],
+  ["3423", "Matching black sets", H],
+  ["3306", "Black hoodie, printed trousers", H],
+  ["3357", "Black hoodie", H],
+  ["3456", "Front and back", H],
+  ["3382", "Black sets", H],
+  ["3334", "Black hoodie, printed trousers", H],
+  ["3497", "Black hoodie, printed trousers", H],
+  ["3532", "After dark", H],
+  ["3535", "After dark", H],
+  ["3538", "Grey printed trousers", "/shop"],
+  ["3545", "Pink sweatshirt, mint trousers", "/shop"],
+  ["3564", "Camo jacket, pink trousers", "/shop"],
+  ["3549", "Pink printed trousers", "/shop"],
+  ["3591", "Pink and camo", "/shop"],
+  ["3603", "Pastels under green light", "/shop"],
 ];
 
 export function Lookbook() {
@@ -23,13 +43,13 @@ export function Lookbook() {
       <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link> / <span>Lookbook</span></nav>
       <header className="page-head">
         <h1 className="h2">Lookbook — Collection 01</h1>
-        <p className="body">Shot in natural side-light against raw concrete. Tap any look to shop it.</p>
+        <p className="body">From the new shoot: on the street, and after dark. Tap any look to shop.</p>
       </header>
       <div className="grid cols-3">
         {LOOKS.map(([src, d, to], i) => (
           <Reveal key={src} d={(i % 3) * 80}>
             <Link to={to} className="look">
-              <img src={img(src)} alt={d} loading="lazy" />
+              <img src={shot(src)} alt={d} loading="lazy" />
               <span className="card-name">{d}</span>
             </Link>
           </Reveal>
@@ -55,7 +75,7 @@ export function About() {
             </p>
             <Link to="/shop" className="btn" style={{ marginTop: 28 }}>Shop the collection</Link>
           </div>
-          <img src={img("tee-white-lifestyle.jpg")} alt="Model wearing the JINN Essential Tee in white" style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover" }} />
+          <img src={shot("3380", "lg")} alt="Two models in black JINN sets, one seated" style={{ width: "100%", aspectRatio: "4/5", objectFit: "cover", objectPosition: "50% 35%" }} />
         </section>
       </div>
 

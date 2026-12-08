@@ -17,9 +17,9 @@ export const PAGES: Record<string, Meta> = {
   "/black-edition": {
     title: "Black Edition",
     description: "Limited, individually numbered pieces in deep matte black, delivered in a rigid presentation box.",
-    image: "/images/hoodie-back-print.jpg",
+    image: "/images/shoot/dsc03533-lg.jpg",
   },
-  "/lookbook": { title: "Lookbook — Collection 01", description: "JINN Collection 01, shot in natural side-light. Tap any look to shop it.", image: "/images/tee-white-lifestyle.jpg" },
+  "/lookbook": { title: "Lookbook — Collection 01", description: "Looks from the new JINN shoot: on the street, and after dark.", image: "/images/shoot/dsc03500-lg.jpg" },
   "/about": { title: "Our story", description: "JINN is premium menswear streetwear: bold in silhouette, restrained in execution." },
   "/contact": { title: "Contact us", description: "Questions about an order, sizing or Black Edition? Message JINN by form, phone or WhatsApp." },
   "/delivery": { title: "Delivery", description: "Delivery across Pakistan in 3–5 working days. Rs. 250 standard, free over Rs. 10,000. Cash on delivery." },

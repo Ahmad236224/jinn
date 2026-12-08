@@ -99,18 +99,18 @@ function ShopTheLook() {
   const { products } = useCatalog();
   const [open, setOpen] = useState(false);
   const find = (slug: string, fallback: (p: Product) => boolean) => products.find((p) => p.slug === slug) ?? products.find(fallback);
-  const tee = find("essential-tee-white", (p) => p.category === "tees" && p.colour === "White");
+  const tee = find("signature-hoodie-obsidian", (p) => p.category === "hoodies" && p.edition === "core");
   const picks = [
-    { p: tee, note: "As worn" },
-    { p: find("essential-tee-obsidian", (p) => p.category === "tees" && p.colour === "Obsidian" && p.edition === "core"), note: "Also in obsidian" },
-    { p: find("signature-hoodie-obsidian", (p) => p.category === "hoodies" && p.edition === "core"), note: "Layer it" },
+    { p: tee, note: "Hoodie" },
+    { p: find("back-print-hoodie-obsidian", (p) => p.category === "hoodies" && p !== tee), note: "With back print" },
+    { p: find("black-edition-hoodie-no-01", (p) => p.category === "hoodies" && p.edition === "black"), note: "Black Edition" },
   ].filter((x): x is { p: Product; note: string } => !!x.p);
 
   return (
     <section className="wrap" style={{ paddingBottom: "var(--section)" }}>
       <div className="stl">
         <Reveal className="stl-media">
-          <img src={img("tee-white-lifestyle.jpg")} alt="Model wearing the JINN Essential Tee in white with sunglasses" loading="lazy" onClick={() => setOpen(false)} />
+          <img src={shot("3370", "lg")} alt="Model in a black JINN hoodie" loading="lazy" onClick={() => setOpen(false)} />
           {tee && (
             <>
               <button
@@ -136,9 +136,9 @@ function ShopTheLook() {
         </Reveal>
         <Reveal d={120}>
           <p className="label muted">Shop the look</p>
-          <h2 className="h2" style={{ marginTop: 10 }}>Clean, sharp, everyday.</h2>
+          <h2 className="h2" style={{ marginTop: 10 }}>Built for every day.</h2>
           <p className="body" style={{ marginTop: 12, maxWidth: "44ch" }}>
-            The Essential Tee in white — heavyweight, oversized and finished with a small chest wordmark. Wear it alone or layered under the Signature Hoodie.
+            Heavyweight black hoodies with a dropped shoulder and a clean chest mark. Pick the one that suits you.
           </p>
           <ul className="stl-list">
             {picks.map(({ p, note }) => (
@@ -185,14 +185,14 @@ export default function Home() {
         </div>
         <div className="cats">
           {[
-            { to: "/shop?c=tees", src: "tee-obsidian-front.jpg", t: "Tees", d: "Oversized, 240 GSM" },
-            { to: "/shop?c=hoodies", src: "hoodie-signature-lifestyle.jpg", t: "Hoodies", d: "Brushed fleece, 420 GSM" },
-            { to: "/black-edition", src: "box-black.jpg", t: "Black Edition", d: "Limited, numbered pieces" },
+            { to: "/shop?c=tees", src: img("tee-obsidian-front.jpg"), t: "Tees", d: "Oversized, 240 GSM" },
+            { to: "/shop?c=hoodies", src: shot("3338"), t: "Hoodies", d: "Brushed fleece, 420 GSM" },
+            { to: "/black-edition", src: shot("3535"), t: "Black Edition", d: "Limited, numbered pieces" },
           ].map((c, i) => (
             <Reveal key={c.t} d={i * 80}>
               <Link to={c.to} className="cat">
                 <div className="cat-media">
-                  <img src={img(c.src)} alt="" loading="lazy" />
+                  <img src={c.src} alt="" loading="lazy" />
                 </div>
                 <div className="cat-foot">
                   <span>
@@ -213,7 +213,7 @@ export default function Home() {
       {/* Black Edition feature */}
       <section className="feature">
         <div className="feature-media">
-          <img src={img("bag-black.jpg")} alt="Black Edition shopping bag with rope handles" loading="lazy" />
+          <img src={shot("3532", "lg")} alt="Model in a black JINN hoodie under blue light" loading="lazy" style={{ objectPosition: "50% 30%" }} />
         </div>
         <div className="feature-copy">
           <p className="label seal eyebrow">Black Edition · Capsule 01</p>
@@ -243,8 +243,8 @@ export default function Home() {
             <Link to="/about" className="text-link">Our story <ArrowIcon /></Link>
           </Reveal>
           <Reveal d={120} className="quality-media">
-            <img src={img("label-woven-white.jpg")} alt="Woven JINN neck label inside a white tee" loading="lazy" />
-            <img src={img("hang-tag-black.jpg")} alt="Matte black JINN hang tag" loading="lazy" />
+            <img src={shot("3367")} alt="Close-up of a black JINN hoodie and printed trousers" loading="lazy" />
+            <img src={shot("3340")} alt="Close-up of the printed wide-leg trousers" loading="lazy" />
           </Reveal>
         </div>
       </section>

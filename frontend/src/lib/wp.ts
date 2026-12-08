@@ -1,4 +1,7 @@
-import { CATALOG } from "./catalog";
+import { CATALOG as BASE } from "./catalog";
+import { withShoot } from "./shoot";
+
+const CATALOG = BASE.map(withShoot);
 import type { CartLine, Category, Product } from "./types";
 
 /**
@@ -62,7 +65,7 @@ export function loadProducts() {
     try {
       const res = await fetch(`${WP_URL}/wp-json/wc/store/v1/products?per_page=100&orderby=menu_order&order=asc`);
       if (!res.ok) throw new Error(String(res.status));
-      const list = ((await res.json()) as StoreProduct[]).map(toProduct);
+      const list = ((await res.json()) as StoreProduct[]).map(toProduct).map(withShoot);
       if (!list.length) throw new Error("empty");
       return { products: list, source: "wordpress" as const };
     } catch (err) {
