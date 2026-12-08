@@ -1,8 +1,8 @@
 /**
  * Photos from the JINN shoot (public/images/shoot). Each file has a small (-sm, 640px)
- * and a large (-lg, 1400px) version.
+ * and a large (-lg, 1400px) version; the home hero photos also have -xl (2200px).
  */
-export const shot = (id: string, size: "sm" | "lg" = "sm") => `${import.meta.env?.BASE_URL ?? "/"}images/shoot/dsc0${id}-${size}.jpg`;
+export const shot = (id: string, size: "sm" | "lg" | "xl" = "sm") => `${import.meta.env?.BASE_URL ?? "/"}images/shoot/dsc0${id}-${size}.jpg`;
 
 /** Group and detail shots for the home page "As worn" section. */
 export const ON_SET = [

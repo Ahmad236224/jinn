@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import HeroSlider from "../components/HeroSlider";
+import Hero from "../components/HeroStyles";
 import { Newsletter, ProductCard, Reveal } from "../components/Chrome";
 import { ArrowIcon, CashIcon, ReturnIcon, ShieldIcon, TruckIcon } from "../components/Icons";
 import { img } from "../lib/catalog";
@@ -175,7 +175,7 @@ export default function Home() {
   usePageMeta("/");
   return (
     <>
-      <HeroSlider />
+      <Hero />
       <TrustStrip />
 
       {/* Shop by category */}

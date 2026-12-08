@@ -232,7 +232,9 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Logo />
+            <Link to="/" className="footer-logo" aria-label="JINN — home">
+              <Logo />
+            </Link>
             <p className="body">Premium menswear streetwear. Quiet luxury, distinct edge — built for presence.</p>
             <p className="footer-contact">
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>

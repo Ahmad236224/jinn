@@ -287,7 +287,7 @@ button {
 }
 .brand svg {
   display: block;
-  width: 160px; /* digital minimum (p.09) */
+  width: 44px; /* JN monogram */
   height: auto;
 }
 .header-actions {
@@ -864,7 +864,7 @@ button {
   gap: 40px;
 }
 .footer-brand svg {
-  width: 160px;
+  width: 56px;
   height: auto;
   display: block;
   margin-bottom: 16px;
@@ -1379,7 +1379,7 @@ details.acc ul {
   padding: clamp(40px, 6vw, 96px) var(--margin);
 }
 .be-hero-copy .logo-be {
-  width: 200px;
+  width: 84px;
   color: var(--white);
 }
 .be-hero-copy .body {
@@ -1516,7 +1516,7 @@ details.acc ul {
   background: var(--plate);
 }
 .mnav-logo {
-  width: 160px;
+  width: 36px;
   height: auto;
 }
 
@@ -2562,4 +2562,322 @@ select.input {
 /* Keep the credit clear of the floating WhatsApp button on narrower screens. */
 @media (max-width: 1499px) {
   .footer-base { padding-bottom: 88px; }
+}
+
+/* ═══ Home hero styles (preview: compare on the local site) ═════════════ */
+.hx {
+  --hx-h: clamp(560px, calc(100svh - var(--header) - 36px), 820px);
+  position: relative;
+  overflow: hidden;
+}
+.hx .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hx-full,
+.hx-tri,
+.hx-dark {
+  --fg: var(--white);
+  --bg: var(--obsidian);
+  --muted: rgba(250, 250, 248, 0.78);
+  background: var(--obsidian);
+  color: var(--white);
+}
+
+/* 1. Full photo */
+.hx-full {
+  height: var(--hx-h);
+  display: flex;
+  align-items: flex-end;
+}
+.hx-full > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+/* The photo going out stays underneath while the new one wipes in over it */
+.hx-full > img.prev {
+  visibility: visible;
+  z-index: 0;
+  transform: scale(1.04);
+  filter: brightness(0.7);
+  transition: transform 1.4s var(--ease), filter 1.4s var(--ease);
+}
+.hx-full > img.on {
+  visibility: visible;
+  z-index: 1;
+  animation: hx-wipe-in 1.4s cubic-bezier(0.77, 0, 0.18, 1) both, hx-zoom 7.5s ease-out both;
+}
+@keyframes hx-wipe-in {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes hx-zoom {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+/* A soft band of light that travels with the wipe edge */
+.hx-wipe {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 140px;
+  margin-left: -70px;
+  background: linear-gradient(90deg, rgba(250, 250, 248, 0) 0%, rgba(250, 250, 248, 0.35) 50%, rgba(250, 250, 248, 0) 100%);
+  pointer-events: none;
+  animation: hx-wipe-line 1.4s cubic-bezier(0.77, 0, 0.18, 1) both;
+}
+@keyframes hx-wipe-line {
+  from { left: 100%; opacity: 1; }
+  85% { opacity: 1; }
+  to { left: 0%; opacity: 0; }
+}
+.hx-full-dots {
+  position: absolute;
+  z-index: 4;
+  right: max(var(--margin), 100px); /* clear of the WhatsApp button */
+  bottom: clamp(32px, 6vw, 72px);
+  display: flex;
+  gap: 8px;
+}
+.hx-full-dots button {
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  position: relative;
+  cursor: pointer;
+}
+.hx-full-dots button::before,
+.hx-full-dots span {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 2px;
+  background: rgba(250, 250, 248, 0.35);
+}
+.hx-full-dots span {
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hx-full-dots button.on span {
+  animation: hx-fill linear forwards;
+}
+@keyframes hx-fill {
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-full > img.on { animation: none; }
+  .hx-full > img.prev { visibility: hidden; transition: none; }
+  .hx-wipe { display: none; }
+  .hx-full-dots button.on span { animation: none; transform: scaleX(1); }
+}
+.hx-full::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  /* light shading, only behind the words, so the photos stay clear */
+  background:
+    linear-gradient(to top, rgba(10, 10, 10, 0.62) 0%, rgba(10, 10, 10, 0.1) 38%, rgba(10, 10, 10, 0) 55%),
+    linear-gradient(to right, rgba(10, 10, 10, 0.28) 0%, rgba(10, 10, 10, 0) 45%);
+  pointer-events: none;
+}
+.hx-full-copy .display,
+.hx-full-copy .body,
+.hx-full-copy .label {
+  text-shadow: 0 1px 18px rgba(10, 10, 10, 0.35);
+}
+.hx-full-copy {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding-bottom: clamp(32px, 6vw, 72px);
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.hx-full-copy .display {
+  font-size: clamp(48px, 7vw, 104px);
+  max-width: 12ch;
+}
+.hx-full-copy .body {
+  max-width: 44ch;
+}
+
+/* 2. Three photos */
+.hx-tri {
+  height: var(--hx-h);
+}
+.hx-tri-pics {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 3px;
+}
+.hx-tri-pics img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hx-tri::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.75) 0%, rgba(10, 10, 10, 0) 48%);
+}
+.hx-tri-copy {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding-bottom: clamp(32px, 5vw, 64px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+}
+.hx-tri-copy .display {
+  font-size: clamp(44px, 6.4vw, 96px);
+}
+.hx-tri-copy .actions {
+  justify-content: center;
+}
+
+/* 3. Big type */
+.hx-type {
+  background: var(--white);
+  padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 5vw, 72px);
+  border-bottom: 1px solid var(--line);
+}
+.hx-type-title {
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(54px, 11.5vw, 188px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.hx-type-title > span {
+  display: block;
+  white-space: nowrap;
+}
+.hx-type-title > span:last-child {
+  text-align: right;
+}
+.hx-pill {
+  display: inline-block;
+  width: 1.7em;
+  height: 0.8em;
+  object-fit: cover;
+  border-radius: 999px;
+  vertical-align: 0.02em;
+}
+.hx-type-foot {
+  margin-top: clamp(28px, 4vw, 48px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hx-type-foot .body {
+  max-width: 46ch;
+}
+
+/* 4. After dark */
+.hx-dark-in {
+  min-height: var(--hx-h);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+.hx-dark-copy {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.hx-dark-copy .display {
+  font-size: clamp(52px, 7vw, 112px);
+}
+.hx-dark-copy .body {
+  max-width: 38ch;
+}
+.hx-dark-media {
+  position: relative;
+  height: calc(var(--hx-h) - 2 * clamp(32px, 4vw, 56px));
+}
+.hx-dark-big {
+  position: absolute;
+  inset: 0 0 0 18%;
+  width: 82%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.hx-dark-small {
+  position: absolute;
+  left: 0;
+  bottom: 8%;
+  width: 34%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 6px solid var(--obsidian);
+}
+
+@media (max-width: 860px) {
+  .hx {
+    --hx-h: clamp(520px, 78svh, 700px);
+  }
+  .hx-full-copy .actions .btn,
+  .hx-tri-copy .actions .btn {
+    flex: 1 1 100%;
+  }
+  .hx-full-dots {
+    top: 16px;
+    bottom: auto;
+    right: var(--margin);
+  }
+  .hx-full-dots button {
+    width: 32px;
+  }
+  .hx-tri-pics {
+    grid-template-columns: 1fr 1.6fr 1fr;
+  }
+  .hx-type-title {
+    font-size: 12.4vw;
+  }
+  .hx-type-title > span {
+    white-space: normal;
+  }
+  .hx-type-title > span:last-child {
+    text-align: left;
+  }
+  .hx-type-foot .actions {
+    width: 100%;
+  }
+  .hx-type-foot .actions .btn {
+    flex: 1 1 auto;
+  }
+  .hx-dark-in {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hx-dark-media {
+    height: 46svh;
+    order: -1;
+  }
 }
