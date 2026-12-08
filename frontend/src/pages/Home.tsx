@@ -8,6 +8,10 @@ import { money, useCatalog } from "../lib/store";
 import { DELIVERY } from "../lib/wp";
 import type { Product } from "../lib/types";
 import { usePageMeta } from "../lib/usePageMeta";
+import { ON_SET, shot } from "../lib/shoot";
+
+/** Where the "As worn" photos lead. */
+const LOOKS_PAGE = import.meta.env.DEV ? "/rail" : "/lookbook";
 
 export function TrustStrip() {
   const items = [
@@ -245,27 +249,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Lookbook strip */}
+      {/* As worn: photos from the shoot */}
       <section className="wrap" style={{ paddingBottom: "var(--section)" }}>
         <div className="section-head">
           <div>
             <h2 className="h2">As worn</h2>
-            <p className="body">Collection 01, shot in natural side-light.</p>
+            <p className="body">From the new shoot: on the street, and after dark.</p>
           </div>
-          <Link to="/lookbook" className="text-link">Lookbook <ArrowIcon /></Link>
+          <Link to={LOOKS_PAGE} className="text-link">See every look <ArrowIcon /></Link>
         </div>
-        <div className="strip">
-          {[
-            ["hoodie-signature-lifestyle.jpg", "Signature Hoodie", "/shop?c=hoodies"],
-            ["tee-white-lifestyle.jpg", "Essential Tee", "/shop?c=tees"],
-            ["hoodie-back-print.jpg", "Back Print Hoodie", "/shop?c=hoodies"],
-            ["edge-tab-detail.jpg", "Edge tab detail", "/shop"],
-            ["tee-obsidian-front.jpg", "Essential Tee", "/shop?c=tees"],
-            ["box-presentation.jpg", "Presentation Set", "/black-edition"],
-          ].map(([src, cap, to]) => (
-            <Link key={src} to={to}>
-              <img src={img(src)} alt={cap} loading="lazy" />
-              <span className="strip-cap">{cap}</span>
+        <div className="worn">
+          {ON_SET.slice(0, 5).map((s, i) => (
+            <Link key={s.id} to={LOOKS_PAGE} className={`worn-tile worn-${i + 1}`}>
+              <img src={shot(s.id, i === 0 ? "lg" : "sm")} alt={s.alt} loading="lazy" />
+              <span className="worn-n">{String(i + 1).padStart(2, "0")}</span>
             </Link>
           ))}
         </div>
