@@ -96,7 +96,7 @@ export default function ProductPage() {
           <div className="thumbs">
             {p.images.map((im, i) => (
               <button key={im.src + i} aria-current={i === active} onClick={() => setActive(i)} aria-label={`Show image ${i + 1}`}>
-                <img src={im.src} alt="" />
+                <img src={im.src.replace(/-lg\.jpg$/, "-sm.jpg")} alt="" />
               </button>
             ))}
           </div>

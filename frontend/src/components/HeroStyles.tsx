@@ -88,7 +88,7 @@ function HeroFull() {
           key={s.id}
           className={i === idx ? "on" : i === prev ? "prev" : ""}
           src={shot(s.id, "lg")}
-          srcSet={`${shot(s.id, "sm")} 640w, ${shot(s.id, "lg")} 1400w, ${shot(s.id, "xl")} 2200w`}
+          srcSet={`${shot(s.id, "sm")} 1200w, ${shot(s.id, "lg")} 2200w, ${shot(s.id, "xl")} 3000w`}
           sizes="100vw"
           alt={s.alt}
           aria-hidden={i !== idx}

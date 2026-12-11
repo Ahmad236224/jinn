@@ -502,6 +502,13 @@ button {
 .trust {
   border-bottom: 1px solid var(--line);
 }
+/* Home page: the strip sits between "As worn" and the FAQ */
+.trust-low {
+  margin-bottom: var(--section);
+}
+.trust-low .trust {
+  border-top: 1px solid var(--line);
+}
 .trust-in {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

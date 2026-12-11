@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo";
+import { shotSrcSet } from "../lib/shoot";
 import { ArrowIcon, BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon, WhatsAppIcon } from "./Icons";
 import { money, useBag, useCatalog } from "../lib/store";
 import { ACCOUNT_URL, checkoutUrl, DELIVERY, subscribe } from "../lib/wp";
@@ -287,6 +288,9 @@ export function Footer() {
   );
 }
 
+/** How wide a product card is on screen, so the browser picks the right photo size. */
+const CARD_SIZES = "(max-width: 860px) 50vw, 25vw";
+
 export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
   const { add } = useBag();
   const [a, b] = p.images;
@@ -298,8 +302,8 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
           <Link to={url} className="card-media" aria-label={`${p.name}, ${p.colour}`}>
             {p.edition === "black" && <span className="badge dark">Limited{p.run ? ` · ${p.run} pcs` : ""}</span>}
             {!p.inStock && <span className="badge">Sold out</span>}
-            {a && <img src={a.src} alt={a.alt} loading="lazy" />}
-            {b && <img src={b.src} alt="" aria-hidden loading="lazy" />}
+            {a && <img src={a.src} srcSet={shotSrcSet(a.src)} sizes={CARD_SIZES} alt={a.alt} loading="lazy" />}
+            {b && <img src={b.src} srcSet={shotSrcSet(b.src)} sizes={CARD_SIZES} alt="" aria-hidden loading="lazy" />}
           </Link>
           {p.inStock && (
             <div className="quick">

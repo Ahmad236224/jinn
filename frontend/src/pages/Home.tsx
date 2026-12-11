@@ -175,7 +175,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustStrip />
 
       {/* Shop by category */}
       <section className="section wrap">
@@ -266,6 +265,11 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Delivery, payment and returns: kept low on the page, the client wants the hero and products first */}
+      <div className="trust-low">
+        <TrustStrip />
+      </div>
 
       <FAQ />
       <Newsletter />
